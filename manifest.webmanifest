@@ -1,0 +1,11 @@
+{
+  "name": "موقع شرف البريابي",
+  "short_name": "شرف البريابي",
+  "description": "فوائد علمية موثقة من مصادرها — إعداد وإشراف: شرف البريابي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8F6EF",
+  "theme_color": "#173F32"
+}
