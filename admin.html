@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173F32">
-  <meta name="description" content="لوحة إدارة المحتوى والتوثيق لموقع شرف البريابي.">
+  <meta name="description" content="نظام إدارة المحتوى الموثّق لمنصة شرف البريابي.">
   <meta name="robots" content="noindex,nofollow">
-  <meta property="og:title" content="لوحة التحكم | موقع شرف البريابي">
-  <meta property="og:description" content="لوحة إدارة المحتوى والتوثيق لموقع شرف البريابي.">
+  <meta property="og:title" content="لوحة الإدارة | شرف البريابي">
+  <meta property="og:description" content="نظام إدارة المحتوى الموثّق لمنصة شرف البريابي.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_AR">
-  <title>لوحة التحكم | موقع شرف البريابي</title>
+  <title>لوحة الإدارة | شرف البريابي</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,13 +25,13 @@
       <div class="topbar-links">
         <span>إعداد وإشراف: شرف البريابي</span>
         <a href="about.html">منهجية التوثيق</a>
-        <a href="admin.html">لوحة التحكم</a>
+        <a href="admin.html">لوحة الإدارة</a>
       </div>
     </div>
   </div>
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="index.html" aria-label="الصفحة الرئيسية - موقع شرف البريابي">
+      <a class="brand" href="index.html" aria-label="الصفحة الرئيسية - شرف البريابي">
         <span class="brand-mark" aria-hidden="true">ش</span>
         <span class="brand-text">
           <span class="brand-name">شرف البريابي</span>
@@ -47,12 +47,12 @@
         <a href="fatawa.html">الفتاوى</a>
         <a href="qawaid.html">القواعد</a>
         <a href="research.html">البحوث</a>
-        <a href="quiz.html">اختبر معلوماتك</a>
         <a href="library.html">المكتبة</a>
+        <a href="quiz.html">الاختبارات</a>
         <a class="nav-only-mobile" href="favorites.html">المفضلة</a>
         <a class="nav-only-mobile" href="about.html">عن الموقع ومنهجية التوثيق</a>
         <a class="nav-only-mobile" href="contact.html">تواصل معنا</a>
-        <a class="nav-only-mobile" href="admin.html">لوحة التحكم</a>
+        <a class="nav-only-mobile" href="admin.html">لوحة الإدارة</a>
       </nav>
       <div class="header-actions">
         <a class="icon-btn" href="favorites.html" aria-label="المفضلة" title="المفضلة">
@@ -71,29 +71,38 @@
       <a href="index.html" class="strip-link">الرئيسية</a>
       <a href="aqeedah.html" class="strip-link">العقيدة</a>
       <a href="fiqh.html" class="strip-link">الفقه</a>
-      <a href="hadith.html" class="strip-link">الحديث وعلومه</a>
-      <a href="tafsir.html" class="strip-link">التفسير وعلوم القرآن</a>
+      <a href="hadith.html" class="strip-link">الحديث</a>
+      <a href="tafsir.html" class="strip-link">التفسير</a>
       <a href="fatawa.html" class="strip-link">فتاوى العلماء</a>
-      <a href="qawaid.html" class="strip-link">القواعد الفقهية</a>
+      <a href="qawaid.html" class="strip-link">القواعد الفقهية والأصولية</a>
       <a href="research.html" class="strip-link">البحوث العلمية</a>
-      <a href="quiz.html" class="strip-link">اختبر معلوماتك</a>
       <a href="library.html" class="strip-link">المكتبة العلمية</a>
+      <a href="quiz.html" class="strip-link">الاختبارات التفاعلية</a>
+      <a href="favorites.html" class="strip-link">المفضلة</a>
     </div>
   </nav>  <main id="main">
     <section class="hero page-hero">
       <div class="hero-pattern" aria-hidden="true"></div>
       <div class="container">
-        <div class="eyebrow">إدارة المحتوى والتوثيق</div>
-        <h1>لوحة التحكم</h1>
-        <p class="hero-copy">إضافة وتعديل وحذف المقالات والفوائد والفتاوى والأسئلة، وتصدير ملف البيانات للنشر الدائم.</p>
+        <div class="eyebrow">نظام إدارة المحتوى CMS</div>
+        <h1>لوحة الإدارة</h1>
+        <p class="hero-copy" id="adminModeBadge">مصممة للعمل السريع والسهل من هاتف Android.</p>
       </div>
     </section>
     <section class="section">
       <div class="container">
+        <div class="notice-banner" id="supabaseSetupBanner" hidden>
+          <strong>للتفعيل الكامل للنشر الفوري من الهاتف:</strong> لم تُضبط بيانات الاتصال بقاعدة بيانات Supabase داخل <code>js/config.js</code> بعد. اتبع الدليل المختصر في ملف <code>SETUP_ANDROID_AR.md</code> لإكمال الربط خلال دقائق (مجانًا).
+        </div>
+
         <div id="adminGate" class="form-card" style="max-width:480px">
-          <h2 id="gateTitle" style="color:var(--primary);margin-bottom:8px;font-size:1.3rem">تسجيل الدخول</h2>
+          <h2 id="gateTitle" style="color:var(--primary);margin-bottom:8px;font-size:1.3rem">تسجيل دخول المدير</h2>
           <p id="gateHint" class="hint" style="margin-bottom:16px"></p>
           <form id="gateForm">
+            <div class="form-group" id="gateEmailWrap" hidden>
+              <label for="gateEmail">البريد الإلكتروني للمدير</label>
+              <input id="gateEmail" type="email" autocomplete="username" placeholder="you@example.com">
+            </div>
             <div class="form-group">
               <label for="gatePass">كلمة المرور</label>
               <input id="gatePass" type="password" autocomplete="current-password" required placeholder="أدخل كلمة المرور">
@@ -109,24 +118,48 @@
 
         <div id="adminPanel" hidden>
           <div class="notice-banner" id="localPreviewNotice" hidden>
-            <strong>تنبيه المعاينة المحلية:</strong> لديك تعديلات محفوظة داخل هذا المتصفح. لتظهر لجميع الزوار على الإنترنت، افتح تبويب «النشر والنسخ الاحتياطي» واضغط «تصدير content.json» ثم استبدل ملف <code>data/content.json</code> في مستودع GitHub.
-          </div>
-          <div class="admin-toolbar">
-            <div class="admin-tabs">
-              <button type="button" class="chip active" data-admin-tab="items">إدارة المواد العلمية</button>
-              <button type="button" class="chip" data-admin-tab="quiz">إدارة أسئلة الاختبار</button>
-              <button type="button" class="chip" data-admin-tab="backup">النشر والنسخ الاحتياطي</button>
-            </div>
-            <button type="button" class="btn btn-soft btn-sm" id="logoutBtn">قفل اللوحة</button>
+            <strong>وضع محلي:</strong> التعديلات محفوظة داخل هذا المتصفح فقط. لنشرها مباشرة لجميع الزوار من الهاتف، اربط Supabase في <code>js/config.js</code> أو صدّر ملف <code>content.json</code>.
           </div>
 
-          <div id="tabItems">
+          <div class="admin-toolbar">
+            <div class="admin-tabs">
+              <button type="button" class="chip active" data-admin-tab="stats">الإحصائيات</button>
+              <button type="button" class="chip" data-admin-tab="items">المواد العلمية</button>
+              <button type="button" class="chip" data-admin-tab="taxonomy">العلماء والكتب والتصنيفات</button>
+              <button type="button" class="chip" data-admin-tab="quiz">الاختبارات</button>
+              <button type="button" class="chip" data-admin-tab="backup">النسخ الاحتياطي</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="hint" id="adminUserLabel" style="font-weight:700"></span>
+              <button type="button" class="btn btn-soft btn-sm" id="logoutBtn">تسجيل الخروج</button>
+            </div>
+          </div>
+
+          <!-- TAB: STATS -->
+          <div id="tab-stats">
+            <div class="stats-grid">
+              <div class="stat-card"><div class="stat-num" id="statPublished">0</div><div class="stat-label">مواد منشورة</div></div>
+              <div class="stat-card"><div class="stat-num" id="statDraft">0</div><div class="stat-label">مسودات</div></div>
+              <div class="stat-card"><div class="stat-num" id="statReview">0</div><div class="stat-label">قيد المراجعة</div></div>
+              <div class="stat-card"><div class="stat-num" id="statUnverified">0</div><div class="stat-label">تحتاج استكمال توثيق</div></div>
+              <div class="stat-card"><div class="stat-num" id="statQuiz">0</div><div class="stat-label">أسئلة الاختبارات</div></div>
+              <div class="stat-card"><div class="stat-num" id="statScholars">0</div><div class="stat-label">علماء ومؤلفون</div></div>
+              <div class="stat-card"><div class="stat-num" id="statBooks">0</div><div class="stat-label">كتب ومراجع</div></div>
+            </div>
+            <div class="info-card">
+              <h3>سجل آخر التعديلات</h3>
+              <div id="auditLogList" class="admin-list" style="margin-top:10px"></div>
+            </div>
+          </div>
+
+          <!-- TAB: ITEMS CMS -->
+          <div id="tab-items" hidden>
             <form id="itemForm" class="form-card" style="max-width:100%;margin-bottom:24px">
               <h2 style="color:var(--primary);margin-bottom:14px;font-size:1.25rem">إضافة / تعديل مادة علمية موثّقة</h2>
               <div class="form-grid">
                 <div class="form-group">
                   <label for="fTitle">عنوان المادة *</label>
-                  <input id="fTitle" type="text" required placeholder="مثال: فائدة في تفسير قوله تعالى...">
+                  <input id="fTitle" type="text" required placeholder="عنوان واضح للمادة العلمية">
                 </div>
                 <div class="form-group">
                   <label for="fSection">القسم *</label>
@@ -136,26 +169,42 @@
                     <option value="hadith">الحديث وعلومه</option>
                     <option value="tafsir">التفسير وعلوم القرآن</option>
                     <option value="fatawa">فتاوى العلماء</option>
-                    <option value="qawaid">القواعد الفقهية</option>
+                    <option value="qawaid">القواعد الفقهية والأصولية</option>
                     <option value="research">البحوث العلمية</option>
                     <option value="library">المكتبة العلمية</option>
                   </select>
                 </div>
                 <div class="form-group">
                   <label for="fKind">نوع المادة</label>
-                  <input id="fKind" type="text" placeholder="فائدة / فتوى / بحث / قاعدة فقهية / كتاب">
+                  <input id="fKind" type="text" placeholder="فائدة علمية / فتوى / بحث / قاعدة / كتاب">
                 </div>
                 <div class="form-group">
-                  <label for="fDate">تاريخ النشر</label>
-                  <input id="fDate" type="date">
+                  <label for="fCategory">التصنيف الفرعي</label>
+                  <input id="fCategory" type="text" placeholder="مثال: الطهارة، التوحيد، الصيام">
+                </div>
+                <div class="form-group">
+                  <label for="fSpeaker">القائل</label>
+                  <input id="fSpeaker" type="text" placeholder="النبي ﷺ / صحابي / إمام / عالم">
+                </div>
+                <div class="form-group">
+                  <label for="fScholarSelect">اختيار عالم محفوظ</label>
+                  <select id="fScholarSelect"></select>
                 </div>
                 <div class="form-group">
                   <label for="fScholar">اسم العالم / المؤلف</label>
-                  <input id="fScholar" type="text" placeholder="الاسم كما في المصدر الأصلي">
+                  <input id="fScholar" type="text" placeholder="يُملأ تلقائيًا أو يدويًا">
                 </div>
                 <div class="form-group">
                   <label for="fBook">اسم الكتاب / المرجع</label>
-                  <input id="fBook" type="text" placeholder="عنوان الكتاب أو السلسلة">
+                  <input id="fBook" type="text" placeholder="اسم الكتاب كما في الطبعة المعتمدة">
+                </div>
+                <div class="form-group">
+                  <label for="fSourceSelect">اختيار مصدر موثوق</label>
+                  <select id="fSourceSelect"></select>
+                </div>
+                <div class="form-group">
+                  <label for="fSourceName">اسم المصدر</label>
+                  <input id="fSourceName" type="text" placeholder="الدرر السنية / الإسلام سؤال وجواب / ...">
                 </div>
                 <div class="form-group">
                   <label for="fVolPage">الجزء والصفحة / الموضع</label>
@@ -163,84 +212,171 @@
                 </div>
                 <div class="form-group">
                   <label for="fSourceUrl">رابط المصدر المباشر</label>
-                  <input id="fSourceUrl" type="url" placeholder="https://dorar.net/...">
+                  <input id="fSourceUrl" type="url" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                  <label for="fVerification">درجة التحقق من النقل *</label>
+                  <select id="fVerification">
+                    <option value="direct">1. موثق مباشرة من المصدر الأصلي</option>
+                    <option value="secondary">2. موثق من مصدر ناقل</option>
+                    <option value="incomplete">3. غير مكتمل التحقق</option>
+                    <option value="unverified">4. غير متحقق</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="fStatus">حالة المادة</label>
+                  <select id="fStatus">
+                    <option value="draft">مسودة</option>
+                    <option value="review">قيد المراجعة</option>
+                    <option value="published">منشورة</option>
+                  </select>
+                </div>
+                <div class="form-group full" id="unverifiedConsentWrap" hidden>
+                  <label class="check-row">
+                    <input type="checkbox" id="fAllowUnverified">
+                    <span>أعتمد بصفتي مدير المنصة نشر هذه المادة صراحةً رغم أن التوثيق غير مكتمل أو غير متحقق، مع إظهار حالة التوثيق بوضوح للزوار.</span>
+                  </label>
                 </div>
                 <div class="form-group full">
-                  <label for="fQuoted">النص المنقول (كما ورد في مصدره)</label>
-                  <textarea id="fQuoted" placeholder="يُعرض مميزًا بصريًا عن التعليق العلمي..."></textarea>
+                  <label for="fQuoted">النص المنقول حرفيًا (منفصل عن التعليق العلمي)</label>
+                  <textarea id="fQuoted" placeholder="انقل نص العالم أو الحديث أو الآية بدقة تامة دون تغيير الألفاظ..."></textarea>
                 </div>
                 <div class="form-group full">
-                  <label for="fComment">التعليق العلمي (إعداد وإشراف: شرف البريابي)</label>
-                  <textarea id="fComment" placeholder="الشرح أو الفائدة أو التخريج أو الملاحظة العلمية..."></textarea>
+                  <label for="fComment">التعليق والتحرير العلمي</label>
+                  <textarea id="fComment" placeholder="الشرح أو الفائدة المستنبطة أو التخريج أو التحرير العلمي..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="fImageUrl">صورة (رابط أو رفع من الهاتف)</label>
+                  <input id="fImageUrl" type="url" placeholder="https://...">
+                  <input id="fImageUpload" type="file" accept="image/*" style="margin-top:6px">
+                </div>
+                <div class="form-group">
+                  <label for="fAttachUrl">ملف مرفق PDF (رابط أو رفع من الهاتف)</label>
+                  <input id="fAttachUrl" type="url" placeholder="https://...">
+                  <input id="fAttachName" type="text" placeholder="اسم الملف الظاهر للزائر" style="margin-top:6px">
+                  <input id="fAttachUpload" type="file" accept=".pdf,.doc,.docx,.txt" style="margin-top:6px">
+                </div>
+                <div class="form-group">
+                  <label for="fDate">التاريخ</label>
+                  <input id="fDate" type="date">
                 </div>
               </div>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
-                <button type="submit" class="btn btn-dark" id="itemSubmitBtn">حفظ ونشر المادة</button>
-                <button type="button" class="btn btn-soft" id="itemCancelEditBtn" hidden>إلغاء التعديل</button>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+                <button type="submit" class="btn btn-soft" id="itemSubmitBtn">حفظ المادة</button>
+                <button type="button" class="btn btn-dark" id="saveAndPublishBtn">نشر مباشر للجمهور</button>
+                <button type="button" class="btn btn-soft" id="previewItemBtn">معاينة قبل النشر</button>
+                <button type="button" class="btn btn-danger btn-sm" id="itemCancelEditBtn" hidden>إلغاء التعديل</button>
               </div>
               <div id="itemStatus" class="form-status" hidden></div>
             </form>
-            <h3 style="color:var(--primary);margin-bottom:10px">المواد الحالية</h3>
+
+            <div class="chips" id="adminStatusFilters" style="margin-bottom:12px">
+              <button type="button" class="chip active" data-status-filter="all">الكل</button>
+              <button type="button" class="chip" data-status-filter="published">منشورة</button>
+              <button type="button" class="chip" data-status-filter="review">قيد المراجعة</button>
+              <button type="button" class="chip" data-status-filter="draft">مسودات</button>
+            </div>
             <div id="itemsAdminList" class="admin-list"></div>
           </div>
 
-          <div id="tabQuiz" hidden>
+          <!-- TAB: TAXONOMY -->
+          <div id="tab-taxonomy" hidden>
+            <div class="info-grid">
+              <form id="scholarForm" class="form-card" style="max-width:100%">
+                <h3 style="color:var(--primary);margin-bottom:10px">إضافة عالم / مؤلف</h3>
+                <div class="form-group"><label for="schName">الاسم *</label><input id="schName" required></div>
+                <div class="form-group"><label for="schBio">نبذة مختصرة</label><input id="schBio"></div>
+                <div class="form-group"><label for="schUrl">الموقع الرسمي (اختياري)</label><input id="schUrl" type="url" placeholder="https://..."></div>
+                <button type="submit" class="btn btn-dark btn-sm">إضافة العالم</button>
+                <div id="scholarsAdminList" class="admin-list"></div>
+              </form>
+              <form id="bookForm" class="form-card" style="max-width:100%">
+                <h3 style="color:var(--primary);margin-bottom:10px">إضافة كتاب / مرجع</h3>
+                <div class="form-group"><label for="bTitle">عنوان الكتاب *</label><input id="bTitle" required></div>
+                <div class="form-group"><label for="bScholarSelect">المؤلف المحفوظ</label><select id="bScholarSelect"></select></div>
+                <div class="form-group"><label for="bAuthor">أو اسم المؤلف يدويًا</label><input id="bAuthor"></div>
+                <div class="form-group"><label for="bPublisher">دار النشر</label><input id="bPublisher"></div>
+                <div class="form-group"><label for="bEdition">الطبعة</label><input id="bEdition"></div>
+                <div class="form-group"><label for="bUrl">رابط الكتاب (اختياري)</label><input id="bUrl" type="url" placeholder="https://..."></div>
+                <button type="submit" class="btn btn-dark btn-sm">إضافة الكتاب</button>
+                <div id="booksAdminList" class="admin-list"></div>
+              </form>
+              <form id="categoryForm" class="form-card" style="max-width:100%">
+                <h3 style="color:var(--primary);margin-bottom:10px">إضافة تصنيف فرعي</h3>
+                <div class="form-group"><label for="catSecKey">القسم</label>
+                  <select id="catSecKey">
+                    <option value="aqeedah">العقيدة</option>
+                    <option value="fiqh">الفقه</option>
+                    <option value="hadith">الحديث</option>
+                    <option value="tafsir">التفسير</option>
+                    <option value="fatawa">فتاوى العلماء</option>
+                    <option value="qawaid">القواعد الفقهية والأصولية</option>
+                    <option value="research">البحوث العلمية</option>
+                    <option value="library">المكتبة العلمية</option>
+                  </select>
+                </div>
+                <div class="form-group"><label for="catName">اسم التصنيف *</label><input id="catName" required placeholder="مثال: باب الصلاة"></div>
+                <button type="submit" class="btn btn-dark btn-sm">إضافة التصنيف</button>
+                <div id="categoriesAdminList" class="admin-list"></div>
+              </form>
+            </div>
+          </div>
+
+          <!-- TAB: QUIZ -->
+          <div id="tab-quiz" hidden>
             <form id="quizForm" class="form-card" style="max-width:100%;margin-bottom:24px">
-              <h2 style="color:var(--primary);margin-bottom:14px;font-size:1.25rem">إضافة سؤال جديد إلى «اختبر معلوماتك»</h2>
+              <h2 style="color:var(--primary);margin-bottom:14px;font-size:1.25rem">إضافة سؤال اختبار (3 أو 4 خيارات)</h2>
               <div class="form-grid">
-                <div class="form-group">
-                  <label for="qCat">المجال</label>
+                <div class="form-group"><label for="qCat">القسم</label>
                   <select id="qCat">
                     <option value="aqeedah">العقيدة</option>
                     <option value="fiqh">الفقه</option>
-                    <option value="hadith">الحديث وعلومه</option>
-                    <option value="tafsir">التفسير وعلوم القرآن</option>
+                    <option value="hadith">الحديث</option>
+                    <option value="tafsir">التفسير</option>
+                    <option value="qawaid">القواعد الفقهية والأصولية</option>
+                    <option value="fatawa">فتاوى العلماء</option>
                   </select>
                 </div>
-                <div class="form-group">
-                  <label for="qAnswer">رقم الإجابة الصحيحة</label>
+                <div class="form-group"><label for="qTopic">الموضوع (اختياري)</label><input id="qTopic" placeholder="مثال: أركان الإيمان"></div>
+                <div class="form-group full"><label for="qText">نص السؤال *</label><input id="qText" required></div>
+                <div class="form-group"><label for="qOpt0">الخيار 1 *</label><input id="qOpt0" required></div>
+                <div class="form-group"><label for="qOpt1">الخيار 2 *</label><input id="qOpt1" required></div>
+                <div class="form-group"><label for="qOpt2">الخيار 3 *</label><input id="qOpt2" required></div>
+                <div class="form-group"><label for="qOpt3">الخيار 4 (اختياري)</label><input id="qOpt3"></div>
+                <div class="form-group"><label for="qAnswer">الإجابة الصحيحة</label>
                   <select id="qAnswer">
-                    <option value="0">الخيار الأول</option>
-                    <option value="1">الخيار الثاني</option>
-                    <option value="2">الخيار الثالث</option>
-                    <option value="3">الخيار الرابع</option>
+                    <option value="0">الخيار 1</option>
+                    <option value="1">الخيار 2</option>
+                    <option value="2">الخيار 3</option>
+                    <option value="3">الخيار 4</option>
                   </select>
                 </div>
-                <div class="form-group full">
-                  <label for="qText">نص السؤال *</label>
-                  <input id="qText" type="text" required placeholder="اكتب السؤال العلمي بوضوح">
-                </div>
-                <div class="form-group"><label for="qOpt0">الخيار الأول *</label><input id="qOpt0" type="text" required></div>
-                <div class="form-group"><label for="qOpt1">الخيار الثاني *</label><input id="qOpt1" type="text" required></div>
-                <div class="form-group"><label for="qOpt2">الخيار الثالث *</label><input id="qOpt2" type="text" required></div>
-                <div class="form-group"><label for="qOpt3">الخيار الرابع *</label><input id="qOpt3" type="text" required></div>
-                <div class="form-group"><label for="qSource">توثيق الإجابة (المصدر)</label><input id="qSource" type="text" placeholder="اسم الكتاب أو الحديث"></div>
-                <div class="form-group"><label for="qSourceUrl">رابط المصدر (اختياري)</label><input id="qSourceUrl" type="url" placeholder="https://..."></div>
+                <div class="form-group"><label for="qSource">توثيق الإجابة (المصدر) *</label><input id="qSource" required placeholder="اسم الكتاب أو الحديث"></div>
+                <div class="form-group full"><label for="qExplain">تفسير الإجابة</label><textarea id="qExplain" style="min-height:80px"></textarea></div>
+                <div class="form-group full"><label for="qSourceUrl">رابط المصدر (اختياري)</label><input id="qSourceUrl" type="url" placeholder="https://..."></div>
               </div>
-              <button type="submit" class="btn btn-dark">إضافة السؤال</button>
+              <button type="submit" class="btn btn-dark">حفظ السؤال</button>
             </form>
             <div id="quizAdminList" class="admin-list"></div>
           </div>
 
-          <div id="tabBackup" hidden>
+          <!-- TAB: BACKUP -->
+          <div id="tab-backup" hidden>
             <div class="info-grid">
               <div class="info-card">
-                <h3>1. تصدير ملف النشر الدائم</h3>
-                <p style="margin-bottom:14px">بعد إضافة أو تعديل المواد، نزّل ملف <code>content.json</code> وارفعه إلى المسار <code>data/content.json</code> في مستودع GitHub ليظهر لجميع الزوار.</p>
-                <button type="button" class="btn btn-dark btn-sm" id="exportJsonBtn">تصدير content.json</button>
+                <h3>تصدير نسخة احتياطية كاملة</h3>
+                <p style="margin-bottom:14px">ينزّل ملف JSON يحتوي على جميع المواد والعلماء والكتب والتصنيفات والأسئلة.</p>
+                <button type="button" class="btn btn-dark btn-sm" id="exportJsonBtn">تنزيل النسخة الاحتياطية</button>
               </div>
               <div class="info-card">
-                <h3>2. استيراد نسخة احتياطية</h3>
-                <p style="margin-bottom:14px">يمكنك استيراد ملف <code>content.json</code> سابق لاستكمال التحرير أو استرجاع البيانات.</p>
-                <label class="btn btn-soft btn-sm" style="cursor:pointer">
-                  اختيار ملف JSON
-                  <input type="file" id="importJsonInput" accept="application/json,.json" hidden>
-                </label>
+                <h3>استعادة من نسخة احتياطية</h3>
+                <p style="margin-bottom:14px">يستورد ملف JSON محفوظ سابقًا (تُستورد المواد كمسودات للمراجعة الآمنة).</p>
+                <label class="btn btn-soft btn-sm" style="cursor:pointer">اختيار ملف JSON<input type="file" id="importJsonInput" accept="application/json,.json" hidden></label>
               </div>
               <div class="info-card">
-                <h3>3. مزامنة مع المنشور حاليًا</h3>
-                <p style="margin-bottom:14px">يمسح المسودة المحلية داخل هذا المتصفح ويعرض المحتوى المنشور فعليًا في <code>data/content.json</code>.</p>
-                <button type="button" class="btn btn-danger btn-sm" id="resetLocalBtn">مسح التعديلات المحلية</button>
+                <h3>إعادة ضبط المسودة المحلية</h3>
+                <p style="margin-bottom:14px">يمسح المسودة المحلية داخل المتصفح ويعيد تحميل <code>data/content.json</code>.</p>
+                <button type="button" class="btn btn-danger btn-sm" id="resetLocalBtn">مسح المسودة المحلية</button>
               </div>
             </div>
           </div>
@@ -258,7 +394,7 @@
               <span class="brand-tag">فوائد علمية موثقة من مصادرها</span>
             </span>
           </a>
-          <p>منصة علمية شرعية متخصصة في نشر العلم الشرعي الموثّق بمصادره الأصلية، مع التمييز الواضح بين النص المنقول والتعليق العلمي.</p>
+          <p>منصة علمية شرعية تُعنى بنشر الفوائد والبحوث والفتاوى الموثقة من مصادرها.</p>
           <p style="color:#E2C990;font-size:.86rem;margin-top:10px">إعداد وإشراف: شرف البريابي</p>
         </div>
         <div>
@@ -266,33 +402,33 @@
           <div class="footer-links">
             <a href="aqeedah.html">العقيدة</a>
             <a href="fiqh.html">الفقه</a>
-            <a href="hadith.html">الحديث وعلومه</a>
-            <a href="tafsir.html">التفسير وعلوم القرآن</a>
+            <a href="hadith.html">الحديث</a>
+            <a href="tafsir.html">التفسير</a>
           </div>
         </div>
         <div>
           <h3 class="footer-title">موسوعات وأدوات</h3>
           <div class="footer-links">
             <a href="fatawa.html">فتاوى العلماء</a>
-            <a href="qawaid.html">القواعد الفقهية</a>
+            <a href="qawaid.html">القواعد الفقهية والأصولية</a>
             <a href="research.html">البحوث العلمية</a>
-            <a href="quiz.html">اختبر معلوماتك</a>
             <a href="library.html">المكتبة العلمية</a>
+            <a href="quiz.html">الاختبارات التفاعلية</a>
           </div>
         </div>
         <div>
           <h3 class="footer-title">عن المنصة</h3>
           <div class="footer-links">
             <a href="favorites.html">المفضلة</a>
-            <a href="about.html">عن الموقع ومنهجية التوثيق</a>
+            <a href="about.html">منهجية التوثيق</a>
             <a href="contact.html">تواصل معنا</a>
-            <a href="admin.html">لوحة التحكم</a>
+            <a href="admin.html">لوحة الإدارة</a>
           </div>
         </div>
       </div>
       <div class="copyright">
         <span>© <span id="year"></span> موقع شرف البريابي. جميع الحقوق محفوظة.</span>
-        <span>«فوائد علمية موثقة من مصادرها» — إعداد وإشراف: شرف البريابي</span>
+        <span>إعداد وإشراف: شرف البريابي</span>
       </div>
     </div>
   </footer>
@@ -300,6 +436,8 @@
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
   </button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
   <script src="js/app.js"></script>
   <script src="js/admin.js"></script>
 </body>

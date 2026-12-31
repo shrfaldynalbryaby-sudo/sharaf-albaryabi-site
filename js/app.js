@@ -1,4 +1,4 @@
-/* النواة المشتركة لموقع شرف البريابي */
+/* النواة المشتركة لموقع شرف البريابي (v2: دعم Supabase المباشر + Fallback JSON) */
 (function () {
   const STORAGE_THEME = 'sb_theme';
   const STORAGE_FAVS = 'sb_favorites';
@@ -10,9 +10,22 @@
     hadith: { label: 'الحديث وعلومه', href: 'hadith.html' },
     tafsir: { label: 'التفسير وعلوم القرآن', href: 'tafsir.html' },
     fatawa: { label: 'فتاوى العلماء', href: 'fatawa.html' },
-    qawaid: { label: 'القواعد الفقهية', href: 'qawaid.html' },
+    qawaid: { label: 'القواعد الفقهية والأصولية', href: 'qawaid.html' },
     research: { label: 'البحوث العلمية', href: 'research.html' },
     library: { label: 'المكتبة العلمية', href: 'library.html' }
+  };
+
+  const VERIFICATION_META = {
+    direct: { label: 'موثق مباشرة من المصدر الأصلي', short: 'موثق مباشرة', cls: 'ver-direct' },
+    secondary: { label: 'موثق من مصدر ناقل', short: 'مصدر ناقل', cls: 'ver-secondary' },
+    incomplete: { label: 'غير مكتمل التحقق', short: 'غير مكتمل التحقق', cls: 'ver-incomplete' },
+    unverified: { label: 'غير متحقق', short: 'غير متحقق', cls: 'ver-unverified' }
+  };
+
+  const STATUS_META = {
+    published: { label: 'منشورة', cls: 'st-published' },
+    draft: { label: 'مسودة', cls: 'st-draft' },
+    review: { label: 'قيد المراجعة', cls: 'st-review' }
   };
 
   const $ = (id) => document.getElementById(id);
@@ -40,9 +53,7 @@
     try {
       const u = new URL(url, location.href);
       return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
-    } catch {
-      return '';
-    }
+    } catch { return ''; }
   }
 
   // Toast
@@ -59,11 +70,8 @@
   // Theme (Dark Mode)
   function applyTheme(theme) {
     const root = document.documentElement;
-    if (theme === 'dark') {
-      root.setAttribute('data-theme', 'dark');
-    } else {
-      root.removeAttribute('data-theme');
-    }
+    if (theme === 'dark') root.setAttribute('data-theme', 'dark');
+    else root.removeAttribute('data-theme');
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0B1F19' : '#173F32');
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
@@ -100,31 +108,17 @@
       return Array.isArray(raw) ? raw : [];
     } catch { return []; }
   }
-
   function saveFavs(list) {
     try { localStorage.setItem(STORAGE_FAVS, JSON.stringify(list)); } catch {}
     updateFavBadges();
   }
-
-  function isFav(id) {
-    return getFavs().includes(id);
-  }
-
+  function isFav(id) { return getFavs().includes(id); }
   function toggleFav(id) {
     const favs = getFavs();
     const idx = favs.indexOf(id);
-    if (idx === -1) {
-      favs.push(id);
-      saveFavs(favs);
-      showToast('تم حفظ المادة في المفضلة.');
-      return true;
-    }
-    favs.splice(idx, 1);
-    saveFavs(favs);
-    showToast('تمت إزالة المادة من المفضلة.');
-    return false;
+    if (idx === -1) { favs.push(id); saveFavs(favs); showToast('تم حفظ المادة في المفضلة.'); return true; }
+    favs.splice(idx, 1); saveFavs(favs); showToast('تمت إزالة المادة من المفضلة.'); return false;
   }
-
   function updateFavBadges() {
     const count = getFavs().length;
     document.querySelectorAll('.fav-badge').forEach((el) => {
@@ -133,46 +127,48 @@
     });
   }
 
-  // Data Loader (merges data/content.json with local preview edits from admin.html)
+  // Unified Data Loader: Supabase Live -> Local Fallback JSON
   let cachedDataPromise = null;
   function loadData(forceReload = false) {
     if (cachedDataPromise && !forceReload) return cachedDataPromise;
-    cachedDataPromise = fetch('data/content.json', { cache: 'no-cache' })
-      .then((res) => {
-        if (!res.ok) throw new Error('تعذر تحميل ملف البيانات');
-        return res.json();
-      })
-      .catch(() => ({ site: {}, sources: [], items: [], quiz: [] }))
-      .then((remote) => {
-        let localOverride = null;
+    cachedDataPromise = (async () => {
+      if (window.SharafDB && window.SharafDB.isConfigured()) {
         try {
-          const raw = localStorage.getItem(STORAGE_LOCAL_DATA);
-          if (raw) localOverride = JSON.parse(raw);
-        } catch {}
-        if (localOverride && Array.isArray(localOverride.items)) {
-          return {
-            site: { ...remote.site, ...(localOverride.site || {}) },
-            sources: Array.isArray(localOverride.sources) && localOverride.sources.length ? localOverride.sources : (remote.sources || []),
-            items: localOverride.items,
-            quiz: Array.isArray(localOverride.quiz) ? localOverride.quiz : (remote.quiz || []),
-            _isLocalPreview: true
-          };
+          return await window.SharafDB.fetchPublicBundle();
+        } catch (err) {
+          console.warn('Supabase fallback to local JSON:', err);
         }
-        return {
-          site: remote.site || {},
-          sources: Array.isArray(remote.sources) ? remote.sources : [],
-          items: Array.isArray(remote.items) ? remote.items : [],
-          quiz: Array.isArray(remote.quiz) ? remote.quiz : [],
-          _isLocalPreview: false
-        };
-      });
+      }
+      const remote = await fetch('data/content.json', { cache: 'no-cache' })
+        .then((r) => r.ok ? r.json() : {})
+        .catch(() => ({}));
+      let localOverride = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_LOCAL_DATA);
+        if (raw) localOverride = JSON.parse(raw);
+      } catch {}
+      const src = (localOverride && Array.isArray(localOverride.items)) ? localOverride : remote;
+      return {
+        _mode: localOverride ? 'local-preview' : 'json',
+        site: remote.site || {},
+        sources: Array.isArray(src.sources) && src.sources.length ? src.sources : (remote.sources || []),
+        scholars: Array.isArray(src.scholars) ? src.scholars : [],
+        books: Array.isArray(src.books) ? src.books : [],
+        categories: Array.isArray(src.categories) ? src.categories : [],
+        items: (Array.isArray(src.items) ? src.items : []).filter((i) => !i.status || i.status === 'published'),
+        quiz: Array.isArray(src.quiz) ? src.quiz : (remote.quiz || [])
+      };
+    })();
     return cachedDataPromise;
   }
 
   function saveLocalData(data) {
     const payload = {
-      site: data.site || { name: 'موقع شرف البريابي', slogan: 'فوائد علمية موثقة من مصادرها', supervisor: 'شرف البريابي', updatedAt: new Date().toISOString().slice(0, 10) },
+      site: data.site || { name: 'شرف البريابي', slogan: 'منصة علمية شرعية تُعنى بنشر الفوائد والبحوث والفتاوى الموثقة من مصادرها.', supervisor: 'شرف البريابي', updatedAt: new Date().toISOString().slice(0, 10) },
       sources: Array.isArray(data.sources) ? data.sources : [],
+      scholars: Array.isArray(data.scholars) ? data.scholars : [],
+      books: Array.isArray(data.books) ? data.books : [],
+      categories: Array.isArray(data.categories) ? data.categories : [],
       items: Array.isArray(data.items) ? data.items : [],
       quiz: Array.isArray(data.quiz) ? data.quiz : []
     };
@@ -186,89 +182,133 @@
     cachedDataPromise = null;
   }
 
-  // Formatting citation & sharing
+  function itemUrl(item) {
+    const base = location.href.replace(/[^/]*([?#].*)?$/, '');
+    return base + 'item.html?slug=' + encodeURIComponent(item.slug || item.id);
+  }
+
   function formatCitationText(item) {
-    const parts = [];
-    parts.push(item.title);
+    const parts = [item.title];
     if (item.quotedText) parts.push('\n«' + item.quotedText + '»');
-    if (item.commentary) parts.push('\nالتعليق العلمي: ' + item.commentary);
+    if (item.commentary) parts.push('\nالتعليق والتحرير العلمي: ' + item.commentary);
     const meta = [];
+    if (item.speaker) meta.push('القائل: ' + item.speaker);
     if (item.scholar) meta.push('العالم: ' + item.scholar);
     if (item.book) meta.push('الكتاب: ' + item.book);
+    if (item.sourceName) meta.push('المصدر: ' + item.sourceName);
     if (item.volumePage) meta.push('الموضع: ' + item.volumePage);
-    if (meta.length) parts.push('\nالمصدر: ' + meta.join(' | '));
-    const url = safeUrl(item.sourceUrl);
-    if (url) parts.push('رابط المصدر: ' + url);
-    parts.push('\n— موقع شرف البريابي | فوائد علمية موثقة من مصادرها');
+    if (meta.length) parts.push('\n' + meta.join(' | '));
+    const vm = VERIFICATION_META[item.verificationStatus];
+    if (vm) parts.push('حالة التوثيق: ' + vm.label);
+    const sUrl = safeUrl(item.sourceUrl);
+    if (sUrl) parts.push('رابط المصدر: ' + sUrl);
+    parts.push('\n— منصة شرف البريابي');
     return parts.join('\n');
   }
 
   async function copyText(text, successMsg = 'تم نسخ النص مع التوثيق بنجاح.') {
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast(successMsg);
-    } catch {
+    try { await navigator.clipboard.writeText(text); showToast(successMsg); }
+    catch {
       const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg);
-      } catch {
-        showToast('تعذر النسخ تلقائيًا، يرجى النسخ يدويًا.');
-      }
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(successMsg); }
+      catch { showToast('تعذر النسخ تلقائيًا، يرجى النسخ يدويًا.'); }
       ta.remove();
     }
   }
 
   function shareLinks(item) {
-    const pageUrl = location.href.split('#')[0];
-    const summary = formatCitationText(item);
+    const link = itemUrl(item);
+    const text = formatCitationText(item) + '\n' + link;
     return {
-      whatsapp: 'https://wa.me/?text=' + encodeURIComponent(summary + '\n' + pageUrl),
-      facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(pageUrl) + '&quote=' + encodeURIComponent(item.title + ' — موقع شرف البريابي')
+      url: link,
+      whatsapp: 'https://wa.me/?text=' + encodeURIComponent(text),
+      facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link) + '&quote=' + encodeURIComponent(item.title + ' — شرف البريابي')
     };
   }
 
-  // Render an item card
   function renderItemCard(item) {
     const sec = SECTION_META[item.section] || { label: item.section || 'علمي', href: 'index.html' };
+    const vm = VERIFICATION_META[item.verificationStatus];
     const favActive = isFav(item.id);
-    const preview = item.quotedText || item.commentary || item.summary || '';
+    const preview = item.quotedText || item.commentary || '';
     const snippet = preview.length > 170 ? preview.slice(0, 170) + '…' : preview;
     const srcHref = safeUrl(item.sourceUrl);
+    const permalink = 'item.html?slug=' + encodeURIComponent(item.slug || item.id);
     return `<article class="content-card" data-item-id="${esc(item.id)}">
       <div class="card-body">
         <div class="card-tags">
           <a href="${esc(sec.href)}" class="tag">${esc(sec.label)}</a>
           ${item.kind ? `<span class="tag tag-gold">${esc(item.kind)}</span>` : ''}
+          ${vm ? `<span class="ver-badge ${esc(vm.cls)}" title="${esc(vm.label)}">${esc(vm.short)}</span>` : ''}
         </div>
-        <h3>${esc(item.title)}</h3>
+        <h3><a href="${esc(permalink)}">${esc(item.title)}</a></h3>
         ${snippet ? `<p class="card-excerpt">${esc(snippet)}</p>` : ''}
         <div class="citation-line">
-          ${item.scholar ? `<span><strong>العالم:</strong> ${esc(item.scholar)}</span>` : ''}
+          ${item.scholar ? `<span><strong>العالم:</strong> ${esc(item.scholar)}</span>` : (item.speaker ? `<span><strong>القائل:</strong> ${esc(item.speaker)}</span>` : '')}
           ${item.book ? `<span><strong>الكتاب:</strong> ${esc(item.book)}${item.volumePage ? ' — ' + esc(item.volumePage) : ''}</span>` : (item.volumePage ? `<span><strong>الموضع:</strong> ${esc(item.volumePage)}</span>` : '')}
           ${srcHref ? `<span><a href="${esc(srcHref)}" target="_blank" rel="noopener noreferrer" style="color:var(--secondary);text-decoration:underline">رابط المصدر المباشر ↗</a></span>` : ''}
         </div>
         <div class="card-actions">
-          <button type="button" class="action-btn ${favActive ? 'active' : ''}" data-action="fav" data-id="${esc(item.id)}" aria-pressed="${favActive}" title="حفظ في المفضلة">
-            ${favActive ? '★ محفوظة' : '☆ مفضلة'}
-          </button>
-          <button type="button" class="action-btn" data-action="copy" data-id="${esc(item.id)}" title="نسخ الفائدة مع التوثيق">نسخ</button>
-          <button type="button" class="action-btn read-btn" data-action="read" data-id="${esc(item.id)}">قراءة التوثيق ←</button>
+          <button type="button" class="action-btn ${favActive ? 'active' : ''}" data-action="fav" data-id="${esc(item.id)}" aria-pressed="${favActive}">${favActive ? '★ محفوظة' : '☆ مفضلة'}</button>
+          <button type="button" class="action-btn" data-action="copy" data-id="${esc(item.id)}">نسخ</button>
+          <a class="action-btn read-btn" href="${esc(permalink)}">قراءة التوثيق ←</a>
         </div>
       </div>
     </article>`;
   }
 
-  // Reader Modal
-  let allItemsIndex = new Map();
-  function registerItems(items) {
-    items.forEach((it) => allItemsIndex.set(it.id, it));
+  function renderFullItemHTML(item) {
+    const sec = SECTION_META[item.section] || { label: item.section || 'علمي', href: 'index.html' };
+    const vm = VERIFICATION_META[item.verificationStatus];
+    const srcHref = safeUrl(item.sourceUrl);
+    const imgHref = safeUrl(item.imageUrl);
+    const attHref = safeUrl(item.attachmentUrl);
+    const links = shareLinks(item);
+    return `
+      <div class="card-tags">
+        <a href="${esc(sec.href)}" class="tag">${esc(sec.label)}</a>
+        ${item.kind ? `<span class="tag tag-gold">${esc(item.kind)}</span>` : ''}
+        ${item.category ? `<span class="tag">${esc(item.category)}</span>` : ''}
+        ${vm ? `<span class="ver-badge ${esc(vm.cls)}">${esc(vm.label)}</span>` : ''}
+        ${item.date ? `<span class="hint">تاريخ النشر: ${esc(item.date)}</span>` : ''}
+      </div>
+      ${imgHref ? `<img class="item-cover" src="${esc(imgHref)}" alt="${esc(item.title)}" loading="lazy">` : ''}
+      ${item.quotedText ? `
+        <div class="doc-block doc-quote">
+          <div class="doc-block-label">✦ النص المنقول</div>
+          <div>${esc(item.quotedText).replace(/\n/g, '<br>')}</div>
+        </div>` : ''}
+      ${item.commentary ? `
+        <div class="doc-block doc-comment">
+          <div class="doc-block-label">✎ التعليق والتحرير العلمي</div>
+          <div>${esc(item.commentary).replace(/\n/g, '<br>')}</div>
+        </div>` : ''}
+      <div class="citation-box">
+        <div><strong>بطاقة التوثيق الشرعي:</strong></div>
+        ${item.speaker ? `<div><strong>القائل:</strong> ${esc(item.speaker)}</div>` : ''}
+        ${item.scholar ? `<div><strong>العالم / المؤلف:</strong> ${esc(item.scholar)}</div>` : ''}
+        ${item.book ? `<div><strong>الكتاب / المرجع:</strong> ${esc(item.book)}</div>` : ''}
+        ${item.sourceName ? `<div><strong>المصدر:</strong> ${esc(item.sourceName)}</div>` : ''}
+        ${item.volumePage ? `<div><strong>الجزء والصفحة / الموضع:</strong> ${esc(item.volumePage)}</div>` : ''}
+        ${vm ? `<div><strong>درجة التحقق من النقل:</strong> ${esc(vm.label)}</div>` : ''}
+        ${srcHref ? `<div><strong>رابط المصدر المباشر:</strong> <a href="${esc(srcHref)}" target="_blank" rel="noopener noreferrer">${esc(srcHref)}</a></div>` : ''}
+        ${attHref ? `<div><strong>ملف مرفق:</strong> <a href="${esc(attHref)}" target="_blank" rel="noopener noreferrer">${esc(item.attachmentName || 'تحميل المرفق')} ↗</a></div>` : ''}
+        <div class="hint">إعداد وإشراف: شرف البريابي</div>
+      </div>
+      <div class="modal-share">
+        <button type="button" class="btn btn-dark btn-sm" data-copy-item="${esc(item.id)}">نسخ مع التوثيق</button>
+        <button type="button" class="btn btn-soft btn-sm" data-copy-link="${esc(links.url)}">نسخ رابط المادة</button>
+        <a class="btn btn-soft btn-sm" href="${esc(links.whatsapp)}" target="_blank" rel="noopener noreferrer">واتساب</a>
+        <a class="btn btn-soft btn-sm" href="${esc(links.facebook)}" target="_blank" rel="noopener noreferrer">فيسبوك</a>
+        <button type="button" class="btn btn-soft btn-sm" data-action="fav" data-id="${esc(item.id)}">${isFav(item.id) ? '★ إزالة من المفضلة' : '☆ حفظ في المفضلة'}</button>
+      </div>`;
   }
+
+  // Reader Modal (used for Admin Preview)
+  const allItemsIndex = new Map();
+  function registerItems(items) { items.forEach((it) => allItemsIndex.set(it.id, it)); }
 
   function ensureModal() {
     let backdrop = $('readerModal');
@@ -279,7 +319,6 @@
     backdrop.hidden = true;
     backdrop.setAttribute('role', 'dialog');
     backdrop.setAttribute('aria-modal', 'true');
-    backdrop.setAttribute('aria-labelledby', 'readerModalTitle');
     backdrop.innerHTML = `<div class="modal-dialog">
       <div class="modal-head">
         <h2 id="readerModalTitle"></h2>
@@ -288,90 +327,38 @@
       <div class="modal-body" id="readerModalBody"></div>
     </div>`;
     document.body.appendChild(backdrop);
-    backdrop.addEventListener('click', (e) => {
-      if (e.target === backdrop) closeModal();
-    });
-    $('readerModalClose').addEventListener('click', closeModal);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !backdrop.hidden) closeModal();
-    });
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.hidden = true; });
+    $('readerModalClose').addEventListener('click', () => { backdrop.hidden = true; });
     return backdrop;
-  }
-
-  function closeModal() {
-    const m = $('readerModal');
-    if (m) m.hidden = true;
-    document.body.style.overflow = '';
   }
 
   function openReader(id) {
     const item = allItemsIndex.get(id);
     if (!item) return;
     const modal = ensureModal();
-    const sec = SECTION_META[item.section] || { label: item.section || 'علمي', href: 'index.html' };
-    const srcHref = safeUrl(item.sourceUrl);
-    const links = shareLinks(item);
     $('readerModalTitle').textContent = item.title;
-    $('readerModalBody').innerHTML = `
-      <div class="card-tags">
-        <span class="tag">${esc(sec.label)}</span>
-        ${item.kind ? `<span class="tag tag-gold">${esc(item.kind)}</span>` : ''}
-        ${item.date ? `<span class="hint">تاريخ النشر: ${esc(item.date)}</span>` : ''}
-      </div>
-      ${item.quotedText ? `
-        <div class="doc-block doc-quote">
-          <div class="doc-block-label">✦ النص المنقول</div>
-          <div>${esc(item.quotedText).replace(/\n/g, '<br>')}</div>
-        </div>` : ''}
-      ${item.commentary ? `
-        <div class="doc-block doc-comment">
-          <div class="doc-block-label">✎ التعليق العلمي</div>
-          <div>${esc(item.commentary).replace(/\n/g, '<br>')}</div>
-        </div>` : ''}
-      <div class="citation-box">
-        <div><strong>بطاقة التوثيق العلمي:</strong></div>
-        ${item.scholar ? `<div><strong>العالم / المؤلف:</strong> ${esc(item.scholar)}</div>` : ''}
-        ${item.book ? `<div><strong>الكتاب / المرجع:</strong> ${esc(item.book)}</div>` : ''}
-        ${item.volumePage ? `<div><strong>الجزء والصفحة / الموضع:</strong> ${esc(item.volumePage)}</div>` : ''}
-        ${srcHref ? `<div><strong>رابط المصدر المباشر:</strong> <a href="${esc(srcHref)}" target="_blank" rel="noopener noreferrer">${esc(srcHref)}</a></div>` : ''}
-        <div class="hint">إعداد وإشراف: شرف البريابي</div>
-      </div>
-      <div class="modal-share">
-        <button type="button" class="btn btn-dark btn-sm" id="modalCopyBtn">نسخ مع التوثيق</button>
-        <a class="btn btn-soft btn-sm" href="${esc(links.whatsapp)}" target="_blank" rel="noopener noreferrer">مشاركة واتساب</a>
-        <a class="btn btn-soft btn-sm" href="${esc(links.facebook)}" target="_blank" rel="noopener noreferrer">مشاركة فيسبوك</a>
-        <button type="button" class="btn btn-soft btn-sm" id="modalFavBtn">${isFav(item.id) ? '★ إزالة من المفضلة' : '☆ حفظ في المفضلة'}</button>
-      </div>
-    `;
+    $('readerModalBody').innerHTML = renderFullItemHTML(item);
     modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    $('modalCopyBtn').addEventListener('click', () => copyText(formatCitationText(item)));
-    $('modalFavBtn').addEventListener('click', (e) => {
-      const added = toggleFav(item.id);
-      e.currentTarget.textContent = added ? '★ إزالة من المفضلة' : '☆ حفظ في المفضلة';
-      document.querySelectorAll(`.action-btn[data-action="fav"][data-id="${CSS.escape(item.id)}"]`).forEach((b) => {
-        b.classList.toggle('active', added);
-        b.setAttribute('aria-pressed', String(added));
-        b.textContent = added ? '★ محفوظة' : '☆ مفضلة';
-      });
-    });
   }
 
-  // Global delegated card actions
-  function bindCardActions() {
+  // Global delegated actions
+  function bindGlobalActions() {
     document.addEventListener('click', (e) => {
+      const linkBtn = e.target.closest('[data-copy-link]');
+      if (linkBtn) { copyText(linkBtn.dataset.copyLink, 'تم نسخ رابط المادة للمشاركة.'); return; }
+      const ciBtn = e.target.closest('[data-copy-item]');
+      if (ciBtn) {
+        const it = allItemsIndex.get(ciBtn.dataset.copyItem);
+        if (it) copyText(formatCitationText(it));
+        return;
+      }
       const btn = e.target.closest('[data-action]');
       if (!btn) return;
-      const action = btn.dataset.action;
-      const id = btn.dataset.id;
-      const item = allItemsIndex.get(id);
+      const item = allItemsIndex.get(btn.dataset.id);
       if (!item) return;
-      if (action === 'read') {
-        openReader(id);
-      } else if (action === 'copy') {
-        copyText(formatCitationText(item));
-      } else if (action === 'fav') {
-        const added = toggleFav(id);
+      if (btn.dataset.action === 'copy') copyText(formatCitationText(item));
+      else if (btn.dataset.action === 'fav') {
+        const added = toggleFav(item.id);
         btn.classList.toggle('active', added);
         btn.setAttribute('aria-pressed', String(added));
         btn.textContent = added ? '★ محفوظة' : '☆ مفضلة';
@@ -380,27 +367,18 @@
     });
   }
 
-  // Mobile Menu, Accordion, Back-to-Top, Year
   function initChrome() {
-    const menu = $('menuToggle');
-    const nav = $('mainNav');
+    const menu = $('menuToggle'), nav = $('mainNav');
     function setMenu(open) {
       if (!nav || !menu) return;
       nav.classList.toggle('open', open);
       menu.setAttribute('aria-expanded', String(open));
-      menu.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
     }
     if (menu && nav) {
       menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
       nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
-      document.addEventListener('click', (e) => {
-        if (!nav.contains(e.target) && !menu.contains(e.target)) setMenu(false);
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); }
-      });
+      document.addEventListener('click', (e) => { if (!nav.contains(e.target) && !menu.contains(e.target)) setMenu(false); });
     }
-
     document.querySelectorAll('.acc-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const open = btn.getAttribute('aria-expanded') === 'true';
@@ -409,18 +387,16 @@
         if (panel) panel.hidden = open;
       });
     });
-
     const back = $('backTop');
     if (back) {
       window.addEventListener('scroll', () => back.classList.toggle('show', window.scrollY > 420), { passive: true });
       back.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     }
-
     const year = $('year');
     if (year) year.textContent = String(new Date().getFullYear());
   }
 
-  // Home page instant search + latest items
+  // Enhanced Home Search (filters by section, scholar, source + suggestions)
   async function initHome() {
     const latestGrid = $('homeLatestGrid');
     const searchForm = $('homeSearchForm');
@@ -446,64 +422,102 @@
       const latest = [...data.items]
         .sort((a, b) => Date.parse(b.date || '2000-01-01') - Date.parse(a.date || '2000-01-01'))
         .slice(0, 6);
-      if (latest.length) {
-        latestGrid.innerHTML = latest.map(renderItemCard).join('');
-      } else {
-        latestGrid.innerHTML = `<div class="empty-panel">
-          <div class="empty-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg></div>
-          <h3>المنصة جاهزة للنشر العلمي الموثّق</h3>
-          <p>حرصًا على الأمانة العلمية وعدم عرض أي نصوص تجريبية على أنها محتوى حقيقي، ستظهر هنا أحدث الفوائد والبحوث فور إضافتها وتوثيقها من لوحة التحكم.</p>
-          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-            <a class="btn btn-dark btn-sm" href="quiz.html">جرّب اختبر معلوماتك</a>
-            <a class="btn btn-soft btn-sm" href="library.html">تصفح المصادر الموثوقة</a>
-            <a class="btn btn-soft btn-sm" href="admin.html">لوحة إدارة المحتوى</a>
-          </div>
-        </div>`;
-      }
+      latestGrid.innerHTML = latest.length
+        ? latest.map(renderItemCard).join('')
+        : `<div class="empty-panel">
+            <h3>المنصة جاهزة للنشر المباشر</h3>
+            <p>لم تُنشر مواد بعد. عند إضافة فائدة أو فتوى أو بحث من لوحة التحكم والضغط على «نشر»، تظهر هنا تلقائيًا للزوار دون أي تعديل يدوي في ملفات الموقع.</p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+              <a class="btn btn-dark btn-sm" href="quiz.html">ابدأ الاختبار التفاعلي</a>
+              <a class="btn btn-soft btn-sm" href="library.html">المكتبة والمصادر</a>
+              <a class="btn btn-soft btn-sm" href="admin.html">لوحة الإدارة</a>
+            </div>
+          </div>`;
     }
 
     if (searchForm && searchInput && searchResults) {
+      const fSec = $('homeFilterSection');
+      const fSch = $('homeFilterScholar');
+      const fSrc = $('homeFilterSource');
+      if (fSch) {
+        const schList = [...new Set(data.items.map((i) => i.scholar).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ar'));
+        fSch.innerHTML = '<option value="">جميع العلماء</option>' + schList.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+        fSch.hidden = schList.length === 0;
+      }
+      if (fSrc) {
+        fSrc.innerHTML = '<option value="">جميع المصادر</option>' + data.sources.map((s) => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
+      }
+
       const runSearch = () => {
         const q = norm(searchInput.value);
-        if (!q) {
-          searchResults.hidden = true;
-          searchResults.innerHTML = '';
-          return;
-        }
+        const sec = fSec ? fSec.value : '';
+        const sch = fSch ? fSch.value : '';
+        const src = fSrc ? fSrc.value : '';
+        if (!q && !sec && !sch && !src) { searchResults.hidden = true; searchResults.innerHTML = ''; return; }
         const matchedItems = data.items.filter((it) => {
-          const hay = norm([it.title, it.quotedText, it.commentary, it.scholar, it.book, it.kind, (SECTION_META[it.section] || {}).label].join(' '));
-          return hay.includes(q);
+          if (sec && it.section !== sec) return false;
+          if (sch && it.scholar !== sch) return false;
+          if (src && !(it.sourceName || '').includes(src) && !(it.book || '').includes(src)) return false;
+          if (!q) return true;
+          return norm([it.title, it.quotedText, it.commentary, it.scholar, it.speaker, it.book, it.sourceName, it.category, it.kind, (SECTION_META[it.section] || {}).label].join(' ')).includes(q);
         });
-        const matchedSources = data.sources.filter((s) => norm(s.name + ' ' + s.description + ' ' + s.category).includes(q));
+        const matchedSources = q ? data.sources.filter((s) => norm(s.name + ' ' + s.description + ' ' + s.category).includes(q)) : [];
         searchResults.hidden = false;
         if (!matchedItems.length && !matchedSources.length) {
           searchResults.innerHTML = `<div class="empty-panel">
-            <h3>لم يُعثر على نتائج مطابقة لعبارة «${esc(searchInput.value.trim())}»</h3>
+            <h3>لم يُعثر على نتائج مطابقة</h3>
             <p>يمكنك البحث مباشرة في المصادر العلمية الموثوقة:</p>
             <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-              <a class="btn btn-soft btn-sm" href="https://dorar.net/hadith/search?q=${encodeURIComponent(searchInput.value.trim())}" target="_blank" rel="noopener noreferrer">بحث في الدرر السنية ↗</a>
-              <a class="btn btn-soft btn-sm" href="https://islamqa.info/ar/search?q=${encodeURIComponent(searchInput.value.trim())}" target="_blank" rel="noopener noreferrer">بحث في الإسلام سؤال وجواب ↗</a>
+              <a class="btn btn-soft btn-sm" href="https://dorar.net/hadith/search?q=${encodeURIComponent(searchInput.value.trim())}" target="_blank" rel="noopener noreferrer">الدرر السنية ↗</a>
+              <a class="btn btn-soft btn-sm" href="https://islamqa.info/ar/search?q=${encodeURIComponent(searchInput.value.trim())}" target="_blank" rel="noopener noreferrer">الإسلام سؤال وجواب ↗</a>
             </div>
           </div>`;
           return;
         }
         let html = '';
-        if (matchedItems.length) {
-          html += `<p class="result-count">نتائج المواد الموثقة: ${matchedItems.length}</p><div class="cards">${matchedItems.map(renderItemCard).join('')}</div>`;
-        }
-        if (matchedSources.length) {
-          html += `<p class="result-count" style="margin-top:16px">نتائج المصادر الموثوقة: ${matchedSources.length}</p><div class="cards">${matchedSources.map((s) => `
-            <article class="source-card"><span class="tag">${esc(s.category)}</span><h3>${esc(s.name)}</h3><p>${esc(s.description)}</p><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">زيارة المصدر ↗</a></article>`).join('')}</div>`;
-        }
+        if (matchedItems.length) html += `<p class="result-count">عدد المواد المطابقة: ${matchedItems.length}</p><div class="cards">${matchedItems.map(renderItemCard).join('')}</div>`;
+        if (matchedSources.length) html += `<p class="result-count" style="margin-top:14px">مصادر موثوقة مطابقة: ${matchedSources.length}</p><div class="cards">${matchedSources.map((s) => `<article class="source-card"><span class="tag">${esc(s.category)}</span><h3>${esc(s.name)}</h3><p>${esc(s.description)}</p><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">زيارة المصدر ↗</a></article>`).join('')}</div>`;
         searchResults.innerHTML = html;
       };
+
       searchForm.addEventListener('submit', (e) => { e.preventDefault(); runSearch(); });
       searchInput.addEventListener('input', () => { if (!searchInput.value.trim()) runSearch(); });
-      if (location.hash === '#siteSearch') searchInput.focus();
+      [fSec, fSch, fSrc].forEach((el) => { if (el) el.addEventListener('change', runSearch); });
+      document.querySelectorAll('[data-suggest]').forEach((btn) => {
+        btn.addEventListener('click', () => { searchInput.value = btn.dataset.suggest; runSearch(); });
+      });
     }
   }
 
-  // Favorites page
+  // Dedicated Shareable Item Page (item.html?slug=...)
+  async function initItemPage() {
+    const wrap = $('itemDetailRoot');
+    if (!wrap) return;
+    const key = new URLSearchParams(location.search).get('slug') || new URLSearchParams(location.search).get('id');
+    if (!key) {
+      wrap.innerHTML = '<div class="empty-panel"><h3>لم يُحدد رابط مادة</h3><a class="btn btn-dark btn-sm" href="index.html">العودة إلى الرئيسية</a></div>';
+      return;
+    }
+    let item = null;
+    if (window.SharafDB && window.SharafDB.isConfigured()) {
+      item = await window.SharafDB.fetchItemBySlugOrId(key).catch(() => null);
+    }
+    if (!item) {
+      const data = await loadData();
+      item = data.items.find((x) => x.slug === key || x.id === key) || null;
+    }
+    if (!item) {
+      wrap.innerHTML = '<div class="empty-panel"><h3>المادة غير موجودة أو لم تُنشر بعد</h3><a class="btn btn-dark btn-sm" href="index.html">العودة إلى الرئيسية</a></div>';
+      return;
+    }
+    registerItems([item]);
+    document.title = item.title + ' | شرف البريابي';
+    const h1 = $('itemDetailTitle');
+    if (h1) h1.textContent = item.title;
+    wrap.innerHTML = `<div class="item-page-card">${renderFullItemHTML(item)}</div>`;
+  }
+
+  // Favorites Page
   async function initFavorites() {
     const grid = $('favoritesGrid');
     if (!grid) return;
@@ -512,45 +526,28 @@
     const render = () => {
       const favIds = getFavs();
       const favItems = data.items.filter((it) => favIds.includes(it.id));
-      const countEl = $('favCount');
-      if (countEl) countEl.textContent = favItems.length ? `عدد المواد المحفوظة: ${favItems.length}` : '';
-      if (!favItems.length) {
-        grid.innerHTML = `<div class="empty-panel">
-          <h3>قائمة المفضلة فارغة حاليًا</h3>
-          <p>يمكنك حفظ أي فائدة أو بحث أو فتوى عبر الضغط على زر «مفضلة» داخل بطاقة المادة للرجوع إليها لاحقًا بسهولة.</p>
-          <a class="btn btn-dark btn-sm" href="index.html">العودة إلى الرئيسية</a>
-        </div>`;
-        return;
-      }
-      grid.innerHTML = favItems.map(renderItemCard).join('');
+      const c = $('favCount');
+      if (c) c.textContent = favItems.length ? `عدد المواد المحفوظة: ${favItems.length}` : '';
+      grid.innerHTML = favItems.length
+        ? favItems.map(renderItemCard).join('')
+        : `<div class="empty-panel"><h3>قائمة المفضلة فارغة</h3><p>اضغط على زر «مفضلة» في أي مادة لحفظها هنا والرجوع إليها دون إنترنت.</p><a class="btn btn-dark btn-sm" href="index.html">تصفح الموقع</a></div>`;
     };
     window.onFavoritesChanged = render;
     render();
   }
 
   window.Sharaf = {
-    SECTION_META,
-    esc,
-    norm,
-    safeUrl,
-    toast: showToast,
-    loadData,
-    saveLocalData,
-    clearLocalData,
-    getFavs,
-    isFav,
-    toggleFav,
-    registerItems,
-    renderItemCard,
-    openReader,
-    copyText,
-    formatCitationText
+    SECTION_META, VERIFICATION_META, STATUS_META,
+    esc, norm, safeUrl, toast: showToast,
+    loadData, saveLocalData, clearLocalData,
+    getFavs, isFav, toggleFav, registerItems, renderItemCard, openReader, copyText, formatCitationText
   };
 
   initTheme();
   initChrome();
-  bindCardActions();
+  bindGlobalActions();
   updateFavBadges();
   initHome();
+  initItemPage();
   initFavorites();
 })();

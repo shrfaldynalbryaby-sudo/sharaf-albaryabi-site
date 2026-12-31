@@ -1,0 +1,67 @@
+name: نسخ احتياطي تلقائي لقاعدة بيانات شرف البريابي
+
+on:
+  schedule:
+    # كل يوم جمعة الساعة 02:00 UTC
+    - cron: '0 2 * * 5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - name: التحقق من توفر أسرار Supabase
+        id: check
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "لم تُضبط أسرار SUPABASE_URL أو SUPABASE_SERVICE_ROLE_KEY بعد. تخطي النسخ الاحتياطي."
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: جلب ملفات المستودع
+        if: steps.check.outputs.enabled == 'true'
+        uses: actions/checkout@v4
+
+      - name: تصدير نسخة احتياطية من جداول Supabase
+        if: steps.check.outputs.enabled == 'true'
+        run: |
+          mkdir -p backups
+          STAMP=$(date -u +"%Y-%m-%d")
+          fetch() {
+            curl -sf \
+              -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+              -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+              "$SUPABASE_URL/rest/v1/$1?select=*"
+          }
+          jq -n \
+            --arg date "$STAMP" \
+            --argjson items "$(fetch items)" \
+            --argjson quiz "$(fetch quiz_questions)" \
+            --argjson scholars "$(fetch scholars)" \
+            --argjson books "$(fetch books)" \
+            --argjson categories "$(fetch categories)" \
+            --argjson sources "$(fetch sources)" \
+            '{backup_date: $date, items: $items, quiz_questions: $quiz, scholars: $scholars, books: $books, categories: $categories, sources: $sources}' \
+            > "backups/backup-$STAMP.json"
+          cp "backups/backup-$STAMP.json" "backups/latest.json"
+
+      - name: حفظ النسخة الاحتياطية في المستودع
+        if: steps.check.outputs.enabled == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backups/
+          if git diff --cached --quiet; then
+            echo "لا توجد تغييرات جديدة للحفظ."
+          else
+            git commit -m "نسخ احتياطي تلقائي لقاعدة البيانات ($(date -u +%Y-%m-%d))"
+            git push
+          fi
