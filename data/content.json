@@ -55,7 +55,12 @@
       "id": "q-aq-1",
       "category": "aqeedah",
       "question": "كم عدد أركان الإيمان كما وردت في حديث جبريل عليه السلام؟",
-      "options": ["أربعة أركان", "خمسة أركان", "ستة أركان", "سبعة أركان"],
+      "options": [
+        "أربعة أركان",
+        "خمسة أركان",
+        "ستة أركان",
+        "سبعة أركان"
+      ],
       "answer": 2,
       "source": "صحيح مسلم — حديث جبريل عليه السلام (الإيمان بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر خيره وشره).",
       "sourceUrl": "https://dorar.net/hadith/search?q=%D8%A3%D9%86+%D8%AA%D8%A4%D9%85%D9%86+%D8%A8%D8%A7%D9%84%D9%84%D9%87+%D9%88%D9%85%D9%84%D8%A7%D8%A6%D9%83%D8%AA%D9%87"
@@ -64,7 +69,12 @@
       "id": "q-aq-2",
       "category": "aqeedah",
       "question": "ما أعظم حقّ لله تعالى على العبيد؟",
-      "options": ["إعطاء الصدقة", "توحيده وعبادته لا يُشرك به شيئًا", "الحج مرة في العمر", "صوم النافلة"],
+      "options": [
+        "إعطاء الصدقة",
+        "توحيده وعبادته لا يُشرك به شيئًا",
+        "الحج مرة في العمر",
+        "صوم النافلة"
+      ],
       "answer": 1,
       "source": "صحيح البخاري وصحيح مسلم — حديث معاذ بن جبل رضي الله عنه: «حق الله على العباد أن يعبدوه ولا يشركوا به شيئًا».",
       "sourceUrl": "https://dorar.net/hadith/search?q=%D8%AD%D9%82+%D8%A7%D9%84%D9%84%D9%87+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%AF"
@@ -73,7 +83,12 @@
       "id": "q-fiqh-1",
       "category": "fiqh",
       "question": "كم عدد أركان الإسلام التي ذُكرت في حديث ابن عمر رضي الله عنهما؟",
-      "options": ["ثلاثة أركان", "أربعة أركان", "خمسة أركان", "ستة أركان"],
+      "options": [
+        "ثلاثة أركان",
+        "أربعة أركان",
+        "خمسة أركان",
+        "ستة أركان"
+      ],
       "answer": 2,
       "source": "صحيح البخاري وصحيح مسلم — حديث: «بُني الإسلام على خمس».",
       "sourceUrl": "https://dorar.net/hadith/search?q=%D8%A8%D9%86%D9%8A+%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%89+%D8%AE%D9%85%D8%B3"
@@ -82,7 +97,12 @@
       "id": "q-fiqh-2",
       "category": "fiqh",
       "question": "أي القواعد الفقهية التالية تُعدّ من القواعد الخمس الكبرى عند الفقهاء؟",
-      "options": ["الأمور بمقاصدها", "الجواز الشرعي ينافي الضمان", "الخراج بالضمان", "إعمال الكلام أولى من إهماله"],
+      "options": [
+        "الأمور بمقاصدها",
+        "الجواز الشرعي ينافي الضمان",
+        "الخراج بالضمان",
+        "إعمال الكلام أولى من إهماله"
+      ],
       "answer": 0,
       "source": "الأشباه والنظائر — القواعد الخمس الكبرى (الأمور بمقاصدها، اليقين لا يزول بالشك، المشقة تجلب التيسير، الضرر يُزال، العادة محكّمة).",
       "sourceUrl": "https://dorar.net"
@@ -91,7 +111,12 @@
       "id": "q-hadith-1",
       "category": "hadith",
       "question": "ما اسم الكتابين اللذين اتفقت الأمة على أنهما أصح الكتب بعد كتاب الله تعالى؟",
-      "options": ["الموطأ والمسند", "صحيح البخاري وصحيح مسلم", "سنن أبي داود والترمذي", "سنن النسائي وابن ماجه"],
+      "options": [
+        "الموطأ والمسند",
+        "صحيح البخاري وصحيح مسلم",
+        "سنن أبي داود والترمذي",
+        "سنن النسائي وابن ماجه"
+      ],
       "answer": 1,
       "source": "كتب مصطلح الحديث — إجماع أهل العلم على تلقي الصحيحين بالقبول.",
       "sourceUrl": "https://dorar.net"
@@ -100,7 +125,12 @@
       "id": "q-hadith-2",
       "category": "hadith",
       "question": "بأي حديث بدأ الإمام البخاري رحمه الله صحيحه؟",
-      "options": ["حديث جبريل", "حديث «إنما الأعمال بالنيات»", "حديث «الدين النصيحة»", "حديث «من سلك طريقًا»"],
+      "options": [
+        "حديث جبريل",
+        "حديث «إنما الأعمال بالنيات»",
+        "حديث «الدين النصيحة»",
+        "حديث «من سلك طريقًا»"
+      ],
       "answer": 1,
       "source": "صحيح البخاري — كتاب بدء الوحي، أول حديث في الكتاب.",
       "sourceUrl": "https://dorar.net/hadith/search?q=%D8%A5%D9%86%D9%85%D8%A7+%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84+%D8%A8%D8%A7%D9%84%D9%86%D9%8A%D8%A7%D8%AA"
@@ -109,7 +139,12 @@
       "id": "q-tafsir-1",
       "category": "tafsir",
       "question": "كم عدد سور القرآن الكريم؟",
-      "options": ["112 سورة", "113 سورة", "114 سورة", "116 سورة"],
+      "options": [
+        "112 سورة",
+        "113 سورة",
+        "114 سورة",
+        "116 سورة"
+      ],
       "answer": 2,
       "source": "المصحف الشريف — من سورة الفاتحة إلى سورة الناس.",
       "sourceUrl": "https://turath.io"
@@ -118,10 +153,371 @@
       "id": "q-tafsir-2",
       "category": "tafsir",
       "question": "ما السورة التي تسمى «أم الكتاب» و«السبع المثاني»؟",
-      "options": ["سورة البقرة", "سورة الفاتحة", "سورة الإخلاص", "سورة يس"],
+      "options": [
+        "سورة البقرة",
+        "سورة الفاتحة",
+        "سورة الإخلاص",
+        "سورة يس"
+      ],
       "answer": 1,
       "source": "تفسير القرآن الكريم وصحيح البخاري — في فضل سورة الفاتحة.",
       "sourceUrl": "https://dorar.net/hadith/search?q=%D8%A3%D9%85+%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86+%D9%88%D8%A7%D9%84%D8%B3%D8%A8%D8%B9+%D8%A7%D9%84%D9%85%D8%AB%D8%A7%D9%86%D9%8A"
+    }
+  ],
+  "dorarResources": [
+    {
+      "id": "dorar-tafseer",
+      "name": "موسوعة التفسير",
+      "description": "الرابط الرسمي لموسوعة التفسير في موقع الدرر السنية.",
+      "science": "التفسير وعلوم القرآن",
+      "url": "https://dorar.net/tafseer",
+      "visible": true,
+      "order": 1,
+      "group": "encyclopedia"
+    },
+    {
+      "id": "dorar-hadith",
+      "name": "الموسوعة الحديثية",
+      "description": "الرابط الرسمي للموسوعة الحديثية في موقع الدرر السنية.",
+      "science": "الحديث وعلومه",
+      "url": "https://dorar.net/hadith",
+      "visible": true,
+      "order": 2,
+      "group": "encyclopedia"
+    },
+    {
+      "id": "dorar-aqeeda",
+      "name": "الموسوعة العقدية",
+      "description": "الرابط الرسمي للموسوعة العقدية في موقع الدرر السنية.",
+      "science": "العقيدة",
+      "url": "https://dorar.net/aqeeda",
+      "visible": true,
+      "order": 3,
+      "group": "encyclopedia"
+    },
+    {
+      "id": "dorar-adyan",
+      "name": "موسوعة الأديان",
+      "description": "الرابط الرسمي لموسوعة الأديان في موقع الدرر السنية.",
+      "science": "الأديان",
+      "url": "https://dorar.net/adyan",
+      "visible": true,
+      "order": 4,
+      "group": "encyclopedia"
+    },
+    {
+      "id": "dorar-frq",
+      "name": "موسوعة الفرق",
+      "description": "الرابط الرسمي لموسوعة الفرق في موقع الدرر السنية.",
+      "science": "الفرق",
+      "url": "https://dorar.net/frq",
+      "visible": true,
+      "order": 5,
+      "group": "encyclopedia"
+    },
+    {
+      "id": "dorar-feqhia",
+      "name": "الموسوعة الفقهية",
+      "description": "الرابط الرسمي للموسوعة الفقهية في موقع الدرر السنية.",
+      "science": "الفقه",
+      "url": "https://dorar.net/feqhia",
+      "visible": true,
+      "order": 6,
+      "group": "encyclopedia"
+    },
+    {
+      "id": "dorar-osolfeqh",
+      "name": "موسوعة أصول الفقه",
+      "description": "الرابط الرسمي لموسوعة أصول الفقه في موقع الدرر السنية.",
+      "science": "أصول الفقه",
+      "url": "https://dorar.net/osolfeqh",
+      "visible": true,
+      "order": 7,
+      "group": "encyclopedia"
+    },
+    {
+      "id": "dorar-qfiqhia",
+      "name": "موسوعة القواعد الفقهية",
+      "description": "الرابط الرسمي لموسوعة القواعد الفقهية في موقع الدرر السنية.",
+      "science": "القواعد الفقهية",
+      "url": "https://dorar.net/qfiqhia",
+      "visible": true,
+      "order": 8,
+      "group": "encyclopedia"
+    },
+    {
+      "id": "dorar-alakhlaq",
+      "name": "موسوعة الأخلاق والسلوك",
+      "description": "الرابط الرسمي لموسوعة الأخلاق والسلوك في موقع الدرر السنية.",
+      "science": "الأخلاق والسلوك",
+      "url": "https://dorar.net/alakhlaq",
+      "visible": true,
+      "order": 9,
+      "group": "encyclopedia"
+    },
+    {
+      "id": "dorar-aadab",
+      "name": "موسوعة الآداب الشرعية",
+      "description": "الرابط الرسمي لموسوعة الآداب الشرعية في موقع الدرر السنية.",
+      "science": "الآداب الشرعية",
+      "url": "https://dorar.net/aadab",
+      "visible": true,
+      "order": 10,
+      "group": "encyclopedia"
+    },
+    {
+      "id": "dorar-history",
+      "name": "الموسوعة التاريخية",
+      "description": "الرابط الرسمي للموسوعة التاريخية في موقع الدرر السنية.",
+      "science": "التاريخ",
+      "url": "https://dorar.net/history",
+      "visible": true,
+      "order": 11,
+      "group": "encyclopedia"
+    },
+    {
+      "id": "dorar-arabia",
+      "name": "موسوعة اللغة العربية",
+      "description": "الرابط الرسمي لموسوعة اللغة العربية في موقع الدرر السنية.",
+      "science": "اللغة العربية",
+      "url": "https://dorar.net/arabia",
+      "visible": true,
+      "order": 12,
+      "group": "encyclopedia"
+    },
+    {
+      "id": "dorar-fake-hadith",
+      "name": "أحاديث منتشرة لا تصح",
+      "description": "خدمة الدرر السنية للتعريف بالأحاديث المنتشرة التي لا تصح.",
+      "science": "خدمات علمية مساندة",
+      "url": "https://dorar.net/fake-hadith",
+      "visible": true,
+      "order": 1,
+      "group": "service"
+    },
+    {
+      "id": "dorar-azkar",
+      "name": "منصة الجامع الصحيح في الأذكار والأدعية",
+      "description": "منصة الجامع الصحيح للأذكار والأدعية في موقع الدرر السنية.",
+      "science": "خدمات علمية مساندة",
+      "url": "https://dorar.net/azkar",
+      "visible": true,
+      "order": 2,
+      "group": "service"
+    },
+    {
+      "id": "dorar-m3lama",
+      "name": "معلمة الدرر",
+      "description": "بوابة معلمة الدرر العلمية في الموقع الرسمي.",
+      "science": "خدمات علمية مساندة",
+      "url": "https://dorar.net/m3lama",
+      "visible": true,
+      "order": 3,
+      "group": "service"
+    },
+    {
+      "id": "dorar-articles",
+      "name": "مقالات وبحوث الدرر السنية",
+      "description": "مقالات وبحوث منشورة على موقع الدرر السنية.",
+      "science": "خدمات علمية مساندة",
+      "url": "https://dorar.net/article",
+      "visible": true,
+      "order": 4,
+      "group": "service"
+    },
+    {
+      "id": "dorar-api",
+      "name": "خدمات API الموسوعات",
+      "description": "صفحة خدمات API الرسمية لموسوعات الدرر السنية.",
+      "science": "خدمات تقنية مساندة",
+      "url": "https://dorar.net/api-services",
+      "visible": true,
+      "order": 5,
+      "group": "service"
+    }
+  ],
+  "dorarM3lamaTests": [
+    {
+      "id": "m3lama-tafseer",
+      "name": "اختبارات التفسير",
+      "description": "اختبارات مجال التفسير وعلوم القرآن عبر معلمة الدرر السنية.",
+      "science": "التفسير وعلوم القرآن",
+      "url": "https://dorar.net/m3lama/tafseer",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "m3lama-akida",
+      "name": "اختبارات العقيدة",
+      "description": "اختبارات مجال العقيدة عبر معلمة الدرر السنية.",
+      "science": "العقيدة",
+      "url": "https://dorar.net/m3lama/akida",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "m3lama-hadith",
+      "name": "اختبارات الحديث",
+      "description": "اختبارات مجال الحديث وعلومه عبر معلمة الدرر السنية.",
+      "science": "الحديث وعلومه",
+      "url": "https://dorar.net/m3lama/hadith",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "m3lama-figh",
+      "name": "اختبارات الفقه",
+      "description": "اختبارات مجال الفقه عبر معلمة الدرر السنية.",
+      "science": "الفقه",
+      "url": "https://dorar.net/m3lama/figh",
+      "visible": true,
+      "order": 4
+    },
+    {
+      "id": "m3lama-osolfeqh",
+      "name": "اختبارات أصول الفقه",
+      "description": "اختبارات مجال أصول الفقه عبر معلمة الدرر السنية.",
+      "science": "أصول الفقه",
+      "url": "https://dorar.net/m3lama/osolfeqh",
+      "visible": true,
+      "order": 5
+    },
+    {
+      "id": "m3lama-qfiqhia",
+      "name": "اختبارات القواعد الفقهية",
+      "description": "اختبارات مجال القواعد الفقهية عبر معلمة الدرر السنية.",
+      "science": "القواعد الفقهية",
+      "url": "https://dorar.net/m3lama/qfiqhia",
+      "visible": true,
+      "order": 6
+    },
+    {
+      "id": "m3lama-alakhlaq",
+      "name": "اختبارات الأخلاق والسلوك",
+      "description": "اختبارات مجال الأخلاق والسلوك عبر معلمة الدرر السنية.",
+      "science": "الأخلاق والسلوك",
+      "url": "https://dorar.net/m3lama/alakhlaq",
+      "visible": true,
+      "order": 7
+    },
+    {
+      "id": "m3lama-aadab",
+      "name": "اختبارات الآداب الشرعية",
+      "description": "اختبارات مجال الآداب الشرعية عبر معلمة الدرر السنية.",
+      "science": "الآداب الشرعية",
+      "url": "https://dorar.net/m3lama/aadab",
+      "visible": true,
+      "order": 8
+    },
+    {
+      "id": "m3lama-history",
+      "name": "اختبارات التاريخ",
+      "description": "اختبارات مجال التاريخ عبر معلمة الدرر السنية.",
+      "science": "التاريخ",
+      "url": "https://dorar.net/m3lama/history",
+      "visible": true,
+      "order": 9
+    },
+    {
+      "id": "m3lama-arabia",
+      "name": "اختبارات اللغة العربية",
+      "description": "اختبارات مجال اللغة العربية عبر معلمة الدرر السنية.",
+      "science": "اللغة العربية",
+      "url": "https://dorar.net/m3lama/arabia",
+      "visible": true,
+      "order": 10
+    }
+  ],
+  "dorarAzkarTests": [
+    {
+      "id": "azkar-quiz-1",
+      "name": "الاختبار الأول",
+      "description": "اختبار رقم 1 من اختبارات الجامع الصحيح في الأذكار والأدعية.",
+      "science": "الأذكار والأدعية",
+      "url": "https://dorar.net/index.php/azkar/quiz/الاختبار-الأول",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "azkar-quiz-2",
+      "name": "الاختبار الثاني",
+      "description": "اختبار رقم 2 من اختبارات الجامع الصحيح في الأذكار والأدعية.",
+      "science": "الأذكار والأدعية",
+      "url": "https://dorar.net/index.php/azkar/quiz/الاختبار-الثاني",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "azkar-quiz-3",
+      "name": "الاختبار الثالث",
+      "description": "اختبار رقم 3 من اختبارات الجامع الصحيح في الأذكار والأدعية.",
+      "science": "الأذكار والأدعية",
+      "url": "https://dorar.net/index.php/azkar/quiz/الاختبار-الثالث",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "azkar-quiz-4",
+      "name": "الاختبار الرابع",
+      "description": "اختبار رقم 4 من اختبارات الجامع الصحيح في الأذكار والأدعية.",
+      "science": "الأذكار والأدعية",
+      "url": "https://dorar.net/index.php/azkar/quiz/الاختبار-الرابع",
+      "visible": true,
+      "order": 4
+    },
+    {
+      "id": "azkar-quiz-5",
+      "name": "الاختبار الخامس",
+      "description": "اختبار رقم 5 من اختبارات الجامع الصحيح في الأذكار والأدعية.",
+      "science": "الأذكار والأدعية",
+      "url": "https://dorar.net/index.php/azkar/quiz/الاختبار-الخامس",
+      "visible": true,
+      "order": 5
+    },
+    {
+      "id": "azkar-quiz-6",
+      "name": "الاختبار السادس",
+      "description": "اختبار رقم 6 من اختبارات الجامع الصحيح في الأذكار والأدعية.",
+      "science": "الأذكار والأدعية",
+      "url": "https://dorar.net/index.php/azkar/quiz/الاختبار-السادس",
+      "visible": true,
+      "order": 6
+    },
+    {
+      "id": "azkar-quiz-7",
+      "name": "الاختبار السابع",
+      "description": "اختبار رقم 7 من اختبارات الجامع الصحيح في الأذكار والأدعية.",
+      "science": "الأذكار والأدعية",
+      "url": "https://dorar.net/index.php/azkar/quiz/الاختبار-السابع",
+      "visible": true,
+      "order": 7
+    },
+    {
+      "id": "azkar-quiz-8",
+      "name": "الاختبار الثامن",
+      "description": "اختبار رقم 8 من اختبارات الجامع الصحيح في الأذكار والأدعية.",
+      "science": "الأذكار والأدعية",
+      "url": "https://dorar.net/index.php/azkar/quiz/الاختبار-الثامن",
+      "visible": true,
+      "order": 8
+    },
+    {
+      "id": "azkar-quiz-9",
+      "name": "الاختبار التاسع",
+      "description": "اختبار رقم 9 من اختبارات الجامع الصحيح في الأذكار والأدعية.",
+      "science": "الأذكار والأدعية",
+      "url": "https://dorar.net/index.php/azkar/quiz/الاختبار-التاسع",
+      "visible": true,
+      "order": 9
+    },
+    {
+      "id": "azkar-quiz-10",
+      "name": "الاختبار العاشر",
+      "description": "اختبار رقم 10 من اختبارات الجامع الصحيح في الأذكار والأدعية.",
+      "science": "الأذكار والأدعية",
+      "url": "https://dorar.net/index.php/azkar/quiz/الاختبار-العاشر",
+      "visible": true,
+      "order": 10
     }
   ]
 }

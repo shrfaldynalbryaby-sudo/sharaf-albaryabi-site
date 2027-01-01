@@ -764,3 +764,49 @@ h1, h2, h3, h4, p { margin-top: 0; }
 }
 .item-cover { width: 100%; max-height: 360px; object-fit: cover; border-radius: 14px; margin-bottom: 18px; }
 @media (max-width: 480px) { .item-page-card { padding: 18px; } }
+
+
+/* بوابة الدرر السنية والاختبارات الشرعية */
+.dorar-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+.dorar-card, .dorar-hub-card {
+  background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:20px;
+  display:flex; flex-direction:column; gap:10px; min-width:0; transition:transform .18s, box-shadow .18s, border-color .18s;
+}
+.dorar-card:hover, .dorar-hub-card:hover { transform:translateY(-2px); border-color:var(--gold); box-shadow:var(--shadow-sm); }
+.dorar-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.dorar-glyph { display:grid; place-items:center; width:42px; height:42px; border-radius:13px; background:var(--soft); border:1px solid var(--border); color:var(--secondary); font-family:var(--font-serif); font-size:1.35rem; font-weight:700; }
+[data-theme="dark"] .dorar-glyph { color:var(--gold-light); }
+.dorar-glyph-gold { background:var(--gold-soft); color:#806522; }
+[data-theme="dark"] .dorar-glyph-gold { color:var(--gold-light); }
+.dorar-card h3, .dorar-hub-card h3 { margin:0; color:var(--primary); font-size:1.08rem; line-height:1.55; }
+[data-theme="dark"] .dorar-card h3, [data-theme="dark"] .dorar-hub-card h3 { color:#F0F5F2; }
+.dorar-card p, .dorar-hub-card p { color:var(--muted); font-size:.9rem; line-height:1.75; margin:0; }
+.dorar-type { color:var(--muted); font-size:.78rem; border-top:1px solid var(--border); padding-top:9px; }
+.dorar-open { margin-top:auto; align-self:flex-start; }
+.dorar-hub-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; }
+.dorar-hub-card { padding:24px; min-height:230px; }
+.dorar-hub-card .btn { margin-top:auto; align-self:flex-start; }
+.dorar-note { margin:24px 0 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; background:var(--surface-alt); color:var(--muted); font-size:.88rem; }
+.dorar-note a { color:var(--secondary); font-weight:700; text-decoration:underline; }
+[data-theme="dark"] .dorar-note a { color:var(--gold-light); }
+.dorar-back { display:inline-flex; margin-bottom:16px; color:var(--gold-light); font-weight:700; }
+.dorar-controls { align-items:stretch; }
+.dorar-controls input, .dorar-controls select { font:inherit; }
+.dorar-return { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-top:30px; }
+.catalog-manager { display:grid; gap:14px; }
+.catalog-entry { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px; }
+.catalog-entry-info { min-width:0; }
+.catalog-entry-info h4 { margin:0 0 5px; color:var(--primary); }
+[data-theme="dark"] .catalog-entry-info h4 { color:#F0F5F2; }
+.catalog-entry-info p { margin:0; color:var(--muted); font-size:.84rem; overflow-wrap:anywhere; }
+.catalog-entry-actions { display:flex; gap:6px; flex-wrap:wrap; flex:none; }
+.catalog-entry-actions .btn { min-height:36px; }
+@media (max-width:600px) {
+  .dorar-grid, .dorar-hub-grid { grid-template-columns:1fr; }
+  .dorar-card, .dorar-hub-card { padding:17px; }
+  .dorar-return { align-items:stretch; }
+  .dorar-return .btn { width:100%; justify-content:center; }
+  .catalog-entry { flex-direction:column; }
+  .catalog-entry-actions { width:100%; }
+  .catalog-entry-actions .btn { flex:1; }
+}

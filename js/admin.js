@@ -161,7 +161,7 @@
       b.classList.toggle('active', active);
       b.setAttribute('aria-pressed', String(active));
     });
-    ['stats', 'items', 'taxonomy', 'quiz', 'backup'].forEach((t) => {
+    ['stats', 'items', 'taxonomy', 'quiz', 'catalog', 'backup'].forEach((t) => {
       const el = $('tab-' + t);
       if (el) el.hidden = t !== tab;
     });
@@ -575,10 +575,16 @@
   });
 
   // ---- Backup & Export / Import ----
-  $('exportJsonBtn').addEventListener('click', () => {
+  $('exportJsonBtn').addEventListener('click', async () => {
+    let base = {};
+    try { const response = await fetch('data/content.json', { cache: 'no-cache' }); if (response.ok) base = await response.json(); } catch {}
+    let catalogOverride = {};
+    try { catalogOverride = JSON.parse(localStorage.getItem('sb_dorar_catalog_override_v1') || '{}'); } catch {}
     const payload = {
+      ...base,
       site: { name: 'شرف البريابي', slogan: 'منصة علمية شرعية تُعنى بنشر الفوائد والبحوث والفتاوى الموثقة من مصادرها.', supervisor: 'شرف البريابي', updatedAt: new Date().toISOString().slice(0, 10) },
-      sources: state.sources, scholars: state.scholars, books: state.books, categories: state.categories, items: state.items, quiz: state.quiz
+      sources: state.sources, scholars: state.scholars, books: state.books, categories: state.categories, items: state.items, quiz: state.quiz,
+      ...catalogOverride
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
     const a = document.createElement('a');
@@ -606,6 +612,9 @@
           toast('تم استيراد المواد كمسودات بنجاح.');
         } else {
           saveLocalData(parsed);
+          const catalogKeys = ['dorarResources', 'dorarM3lamaTests', 'dorarAzkarTests'];
+          const catalogPayload = Object.fromEntries(catalogKeys.filter((key) => Array.isArray(parsed[key])).map((key) => [key, parsed[key]]));
+          if (Object.keys(catalogPayload).length) localStorage.setItem('sb_dorar_catalog_override_v1', JSON.stringify(catalogPayload));
           await refreshState();
           toast('تم استيراد البيانات إلى الوضع المحلي.');
         }

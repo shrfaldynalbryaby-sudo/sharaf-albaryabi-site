@@ -48,7 +48,7 @@
         <a href="qawaid.html">القواعد</a>
         <a href="research.html">البحوث</a>
         <a href="library.html">المكتبة</a>
-        <a href="quiz.html">الاختبارات</a>
+        <a href="quiz.html">الاختبارات</a><a href="dorar.html">موسوعات الدرر</a><a href="tests.html">اختبر معلوماتك</a>
         <a class="nav-only-mobile" href="favorites.html">المفضلة</a>
         <a class="nav-only-mobile" href="about.html">عن الموقع ومنهجية التوثيق</a>
         <a class="nav-only-mobile" href="contact.html">تواصل معنا</a>
@@ -77,7 +77,7 @@
       <a href="qawaid.html" class="strip-link">القواعد الفقهية والأصولية</a>
       <a href="research.html" class="strip-link">البحوث العلمية</a>
       <a href="library.html" class="strip-link">المكتبة العلمية</a>
-      <a href="quiz.html" class="strip-link">الاختبارات التفاعلية</a>
+      <a href="quiz.html" class="strip-link">الاختبارات التفاعلية</a><a href="dorar.html" class="strip-link">موسوعات الدرر</a><a href="tests.html" class="strip-link">اختبر معلوماتك</a>
       <a href="favorites.html" class="strip-link">المفضلة</a>
     </div>
   </nav>  <main id="main">
@@ -127,6 +127,7 @@
               <button type="button" class="chip" data-admin-tab="items">المواد العلمية</button>
               <button type="button" class="chip" data-admin-tab="taxonomy">العلماء والكتب والتصنيفات</button>
               <button type="button" class="chip" data-admin-tab="quiz">الاختبارات</button>
+              <button type="button" class="chip" data-admin-tab="catalog">روابط الدرر والاختبارات</button>
               <button type="button" class="chip" data-admin-tab="backup">النسخ الاحتياطي</button>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
@@ -361,6 +362,32 @@
           </div>
 
           <!-- TAB: BACKUP -->
+          <div id="tab-catalog" hidden>
+            <div class="notice-banner" style="margin-bottom:16px"><strong>إدارة الروابط:</strong> تُحفظ التعديلات في هذا المتصفح. لأن الموقع مستضاف كصفحات ثابتة، نزّل ملف <code>content.json</code> بعد التعديل واستبدل به الملف نفسه في المستودع لنشر التغييرات لجميع الزوار. لا تُدخل محتوى من الدرر؛ أدر الروابط والأوصاف فقط.</div>
+            <div class="info-grid" style="margin-bottom:18px">
+              <div class="info-card"><h3>تصدير ملف بيانات النشر</h3><p style="margin-bottom:12px">ينزّل نسخة كاملة من بيانات الموقع، بما فيها الروابط المعدلة، للمراجعة ثم النشر في GitHub Pages.</p><button type="button" class="btn btn-dark btn-sm" id="catalogExportBtn">تنزيل content.json</button></div>
+              <div class="info-card"><h3>استيراد نسخة بيانات</h3><p style="margin-bottom:12px">استعادة نسخة JSON تتضمن بيانات موسوعات وخدمات واختبارات الدرر.</p><label class="btn btn-soft btn-sm" style="cursor:pointer">اختيار ملف JSON<input type="file" id="catalogImportInput" accept="application/json,.json" hidden></label></div>
+            </div>
+            <form id="catalogItemForm" class="form-card" style="max-width:100%;margin-bottom:20px">
+              <h2 style="color:var(--primary);margin-bottom:12px;font-size:1.2rem">إضافة أو تعديل رابط</h2>
+              <div class="form-grid">
+                <div class="form-group"><label for="catalogItemType">القائمة</label><select id="catalogItemType"><option value="dorarResources">الموسوعات والخدمات</option><option value="dorarM3lamaTests">اختبارات معلمة الدرر</option><option value="dorarAzkarTests">اختبارات الأذكار والأدعية</option></select></div>
+                <div class="form-group" id="catalogGroupWrap"><label for="catalogItemGroup">نوع المورد</label><select id="catalogItemGroup"><option value="encyclopedia">موسوعة علمية</option><option value="service">خدمة علمية</option></select></div>
+                <div class="form-group"><label for="catalogItemName">الاسم *</label><input id="catalogItemName" type="text" required maxlength="120"></div>
+                <div class="form-group"><label for="catalogItemScience">التصنيف العلمي *</label><input id="catalogItemScience" type="text" required maxlength="80" placeholder="مثال: الحديث وعلومه"></div>
+                <div class="form-group full"><label for="catalogItemDescription">وصف مختصر *</label><textarea id="catalogItemDescription" required maxlength="240" style="min-height:72px"></textarea></div>
+                <div class="form-group full"><label for="catalogItemUrl">الرابط المباشر *</label><input id="catalogItemUrl" type="url" required inputmode="url" placeholder="https://dorar.net/..."></div>
+                <div class="form-group"><label for="catalogItemOrder">ترتيب العرض</label><input id="catalogItemOrder" type="number" min="1" step="1" value="1"></div>
+                <div class="form-group"><label class="check-row" style="margin-top:25px"><input id="catalogItemVisible" type="checkbox" checked><span>إظهار العنصر للزوار</span></label></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="submit" class="btn btn-dark" id="catalogSaveBtn">حفظ الرابط</button><button type="button" class="btn btn-soft" id="catalogCancelEdit" hidden>إلغاء التعديل</button></div>
+              <div id="catalogItemStatus" class="form-status" hidden></div>
+            </form>
+            <div class="catalog-bar"><label class="hint" for="catalogManageType">عرض القائمة</label><select id="catalogManageType"><option value="dorarResources">الموسوعات والخدمات</option><option value="dorarM3lamaTests">اختبارات معلمة الدرر</option><option value="dorarAzkarTests">اختبارات الأذكار والأدعية</option></select></div>
+            <div id="catalogManagerList" class="catalog-manager" aria-live="polite"></div>
+          </div>
+
+          <!-- TAB: BACKUP -->
           <div id="tab-backup" hidden>
             <div class="info-grid">
               <div class="info-card">
@@ -413,7 +440,7 @@
             <a href="qawaid.html">القواعد الفقهية والأصولية</a>
             <a href="research.html">البحوث العلمية</a>
             <a href="library.html">المكتبة العلمية</a>
-            <a href="quiz.html">الاختبارات التفاعلية</a>
+            <a href="quiz.html">الاختبارات التفاعلية</a><a href="dorar.html">موسوعات الدرر السنية</a><a href="tests.html">اختبر معلوماتك</a>
           </div>
         </div>
         <div>
@@ -440,5 +467,6 @@
   <script src="js/db.js"></script>
   <script src="js/app.js"></script>
   <script src="js/admin.js"></script>
+  <script src="js/catalog-admin.js"></script>
 </body>
 </html>
