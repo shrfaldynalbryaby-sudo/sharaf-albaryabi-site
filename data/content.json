@@ -79,20 +79,6 @@
       "description": "مؤسسة الشيخ محمد بن صالح العثيمين رحمه الله."
     },
     {
-      "id": "src-alifta",
-      "name": "الرئاسة العامة للبحوث العلمية والإفتاء",
-      "url": "https://www.alifta.gov.sa/",
-      "category": "جهات الإفتاء",
-      "description": "الموقع الرسمي للرئاسة العامة للبحوث العلمية والإفتاء."
-    },
-    {
-      "id": "src-alfawzan",
-      "name": "موقع الشيخ صالح الفوزان",
-      "url": "https://www.alfawzan.af.org.sa/",
-      "category": "فتاوى العلماء",
-      "description": "الموقع العلمي للشيخ صالح الفوزان."
-    },
-    {
       "id": "src-ibn-jebreen",
       "name": "موقع الشيخ عبد الله بن جبرين",
       "url": "https://ibn-jebreen.com/",
