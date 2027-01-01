@@ -512,6 +512,44 @@
       });
   }
 
+
+  // AI platforms & Islamic search engines grids (data/content.json: aiPlatforms / islamicSearchEngines)
+  // Static fallback cards in the HTML stay in place if the fetch fails or returns no rows.
+  // To add a platform/engine: add one entry in data/content.json (name, url, icon, category, buttonText, description).
+  function initToolGrids() {
+    const grids = [
+      { id: 'aiPlatformsGrid', key: 'aiPlatforms', fallbackLetter: '✦' },
+      { id: 'islamicSearchGrid', key: 'islamicSearchEngines', fallbackLetter: 'ق' }
+    ].filter((g) => document.getElementById(g.id));
+    if (!grids.length) return;
+    fetch('data/content.json', { cache: 'no-cache' })
+      .then((response) => response.ok ? response.json() : {})
+      .catch(() => ({}))
+      .then((data) => {
+        grids.forEach((g) => {
+          const rows = Array.isArray(data[g.key]) ? data[g.key] : [];
+          const grid = document.getElementById(g.id);
+          const html = rows.map((tool) => {
+            const url = safeUrl(tool.url);
+            if (!url || !url.startsWith('https://')) return '';
+            const icon = safeUrl(tool.icon || '');
+            const letter = (String(tool.name || '').trim().charAt(0)) || g.fallbackLetter;
+            const host = (() => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } })();
+            return `<article class="tool-card">
+              <div class="tool-card-top">
+                <span class="tool-logo" aria-hidden="true"><span class="tool-logo-letter">${esc(letter)}</span>${icon ? `<img src="${esc(icon)}" alt="" loading="lazy" width="64" height="64" onerror="this.remove()">` : ''}</span>
+                <span class="tag">${esc(tool.category || 'أدوات بحثية')}</span>
+              </div>
+              <h3>${esc(tool.name || '')}</h3><p>${esc(tool.description || '')}</p>
+              ${host ? `<p class="tool-url" dir="ltr">${esc(host)}</p>` : ''}
+              <div class="card-actions"><a class="btn btn-dark btn-sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(tool.buttonText || 'فتح المنصة')} ↗</a></div>
+            </article>`;
+          }).join('');
+          if (html) grid.innerHTML = html;
+        });
+      });
+  }
+
   // Enhanced Home Search (filters by section, scholar, source + suggestions)
   async function initHome() {
     const latestGrid = $('homeLatestGrid');
@@ -664,6 +702,7 @@
   initTestHubNav();
   initRelatedEncyclopedias();
   initFatwaSites();
+  initToolGrids();
   bindGlobalActions();
   updateFavBadges();
   initHome();

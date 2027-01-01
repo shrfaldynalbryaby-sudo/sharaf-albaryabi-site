@@ -613,4 +613,45 @@
       "order": 10
     }
   ]
+,
+  "aiPlatforms": [
+    {
+      "id": "ai-chatgpt",
+      "name": "ChatGPT – شات جي بي تي",
+      "url": "https://chatgpt.com/",
+      "icon": "assets/icons/chatgpt.png",
+      "category": "ذكاء اصطناعي توليدي",
+      "buttonText": "فتح المنصة",
+      "description": "مساعد ذكي للبحث العلمي، وتحليل المسائل، وتلخيص الكتب، ومراجعة النصوص، وصياغة البحوث."
+    },
+    {
+      "id": "ai-gemini",
+      "name": "Google Gemini – جيميناي",
+      "url": "https://gemini.google.com/",
+      "icon": "assets/icons/gemini.png",
+      "category": "ذكاء اصطناعي توليدي",
+      "buttonText": "فتح المنصة",
+      "description": "مساعد ذكي للبحث والتحليل، وفهم الملفات والمستندات، والمساعدة في دراسة الكتب والمراجع."
+    }
+  ],
+  "islamicSearchEngines": [
+    {
+      "id": "search-quran-tafsir",
+      "name": "الباحث القرآني – نُقاية",
+      "url": "https://tafsir.app",
+      "icon": "assets/icons/tafsir.png",
+      "category": "القرآن والتفسير",
+      "buttonText": "ابدأ البحث",
+      "description": "محرك متخصص في البحث في القرآن الكريم والتفاسير وعلوم القرآن والإعراب وأسباب النزول والمعاجم."
+    },
+    {
+      "id": "search-hadith-sunnah",
+      "name": "الباحث الحديثي – نُقاية",
+      "url": "https://sunnah.one",
+      "icon": "assets/icons/hadeeth.png",
+      "category": "الحديث النبوي",
+      "buttonText": "ابدأ البحث",
+      "description": "محرك متخصص في البحث عن الأحاديث النبوية، وجمع الروايات، والاطلاع على أحكام المحدثين وشروح الأحاديث."
+    }
+  ]
 }
