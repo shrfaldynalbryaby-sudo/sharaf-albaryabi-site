@@ -28,6 +28,7 @@
     review: { label: 'قيد المراجعة', cls: 'st-review' }
   };
 
+  const WHATSAPP_NUMBER = '249100802323'; // واتساب التواصل بمفتاح السودان +249
   const $ = (id) => document.getElementById(id);
 
   function esc(str) {
@@ -418,6 +419,14 @@
         if (panel) panel.hidden = open;
       });
     });
+    // زر واتساب عائم للتواصل (يظهر في كل الصفحات)
+    if (!document.getElementById('waFloat') && location.pathname.indexOf('admin') === -1) {
+      const wa = document.createElement('a');
+      wa.id = 'waFloat'; wa.href = 'https://wa.me/' + WHATSAPP_NUMBER; wa.target = '_blank'; wa.rel = 'noopener noreferrer';
+      wa.setAttribute('aria-label', 'تواصل معنا عبر واتساب +249 100 802 323'); wa.title = 'واتساب: +249 100 802 323';
+      wa.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg>';
+      document.body.appendChild(wa);
+    }
     const back = $('backTop');
     if (back) {
       window.addEventListener('scroll', () => back.classList.toggle('show', window.scrollY > 420), { passive: true });
@@ -685,7 +694,7 @@
   }
 
   window.Sharaf = {
-    SECTION_META, VERIFICATION_META, STATUS_META,
+    SECTION_META, VERIFICATION_META, STATUS_META, WHATSAPP_NUMBER,
     esc, norm, safeUrl, toast: showToast,
     loadData, saveLocalData, clearLocalData, classifyItem,
     getFavs, isFav, toggleFav, registerItems, renderItemCard, openReader, copyText, formatCitationText
