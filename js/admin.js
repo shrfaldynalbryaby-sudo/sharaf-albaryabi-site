@@ -328,6 +328,18 @@
   $('fAttachUpload').addEventListener('change', (e) => handleFileUpload(e.target, 'fAttachUrl', 'fAttachName', 'files'));
 
   // Preview before publish
+  const acBtn = $('autoClassifyBtn');
+  if (acBtn) acBtn.addEventListener('click', () => {
+    const d = readItemForm();
+    const r = window.Sharaf && window.Sharaf.classifyItem ? window.Sharaf.classifyItem(d) : { section: 'review', reason: 'غير متاح' };
+    if (r.section && r.section !== 'review') {
+      const sel = $('fSection'); if (sel) sel.value = r.section;
+      toast(`صُنفت المادة تلقائيًا في: ${(window.Sharaf.SECTION_META[r.section]||{}).label || r.section} — ${r.reason}`);
+    } else {
+      const st = $('fStatus'); if (st) st.value = 'review';
+      toast('تعذر التصنيف بثقة — حُفظت في قيد المراجعة: ' + r.reason);
+    }
+  });
   $('previewItemBtn').addEventListener('click', () => {
     const d = readItemForm();
     if (!d.title) { toast('أدخل عنوان المادة أولًا للمعاينة.'); return; }

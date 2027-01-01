@@ -182,6 +182,37 @@
     cachedDataPromise = null;
   }
 
+
+  // نظام التصنيف التلقائي للمواد: يصنف المادة من نوعها ونصها وعنوانها.
+  // إذا تعذر التصنيف بثقة تُحفظ في «قيد المراجعة» ولا تُنشر في تصنيف خاطئ.
+  const CLASSIFY_RULES = [
+    { section: 'fatawa',  kw: ['فتوى','فتاوى','سُئل','سُئل الشيخ','ما حكم','حكم الشرع في'] },
+    { section: 'hadith',  kw: ['حديث','رواه','أخرجه','صحيح البخاري','صحيح مسلم','سنن','شرح الحديث','تخريج'] },
+    { section: 'tafsir',  kw: ['تفسير','قال الله','قوله تعالى','سورة','آية','غريب القرآن','إعراب'] },
+    { section: 'qawaid',  kw: ['قاعدة فقهية','قاعدة أصولية','الأمور بمقاصدها','اليقين لا يزول','الضرر يزال','المشقة تجلب'] },
+    { section: 'aqeedah', kw: ['عقيدة','توحيد','إيمان','شرك','بدعة','فرق','أسماء الله وصفاته','قدر'] },
+    { section: 'fiqh',    kw: ['فقه','صلاة','زكاة','صوم','حج','طهارة','بيع','نكاح'] },
+    { section: 'library', kw: ['كتاب','مؤلف','مخطوط'] },
+    { section: 'research',kw: ['بحث','مقال','دراسة','تحقيق'] }
+  ];
+  function classifyItem(item) {
+    if (!item) return { section: 'review', confidence: 0, reason: 'مادة فارغة' };
+    if (item.section && SECTION_META[item.section]) return { section: item.section, confidence: 1, reason: 'مصنفة يدويًا' };
+    const kind = String(item.kind || item.type || '');
+    const kindMap = { 'فتوى':'fatawa','حديث':'hadith','شرح حديث':'hadith','قاعدة':'qawaid','قاعدة فقهية':'qawaid','كتاب':'library','بحث':'research','مقال':'research','آية':'tafsir','تفسير':'tafsir','مسألة عقدية':'aqeedah' };
+    if (kindMap[kind]) return { section: kindMap[kind], confidence: 0.9, reason: 'من نوع المادة' };
+    const hay = norm([item.title, item.quotedText, item.commentary, kind, item.category].join(' '));
+    let best = null, bestScore = 0;
+    for (const r of CLASSIFY_RULES) {
+      let score = 0;
+      for (const k of r.kw) if (hay.includes(norm(k))) score++;
+      if (score > bestScore) { bestScore = score; best = r.section; }
+    }
+    if (best && bestScore >= 2) return { section: best, confidence: Math.min(0.95, 0.5 + bestScore * 0.15), reason: 'من النص والعنوان' };
+    if (best && bestScore === 1) return { section: 'review', confidence: 0.4, reason: 'إشارة واحدة ضعيفة: ' + best };
+    return { section: 'review', confidence: 0, reason: 'تعذر التصنيف بثقة' };
+  }
+
   function itemUrl(item) {
     const base = location.href.replace(/[^/]*([?#].*)?$/, '');
     return base + 'item.html?slug=' + encodeURIComponent(item.slug || item.id);
@@ -693,7 +724,7 @@
   window.Sharaf = {
     SECTION_META, VERIFICATION_META, STATUS_META,
     esc, norm, safeUrl, toast: showToast,
-    loadData, saveLocalData, clearLocalData,
+    loadData, saveLocalData, clearLocalData, classifyItem,
     getFavs, isFav, toggleFav, registerItems, renderItemCard, openReader, copyText, formatCitationText
   };
 
