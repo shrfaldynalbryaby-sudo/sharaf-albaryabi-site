@@ -1,0 +1,17 @@
+/* أنماط التصنيفات التسعة - موقع شرف البريابي */
+.dir-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 10px}
+.dir-bar input[type="search"]{flex:1 1 260px;min-height:46px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.dir-bar select{min-height:46px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.dir-card h3{margin:8px 0 6px}
+.dir-section-line{font-size:.82rem;color:var(--text-soft);margin-top:4px}
+.dir-back{display:inline-flex;align-items:center;gap:8px;margin:14px 0 4px;font-weight:700;color:var(--primary)}
+.dir-back:hover{text-decoration:underline}
+.dir-note{font-size:.85rem;color:var(--text-soft);background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-top:18px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.cat-card{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow);transition:transform .18s ease,border-color .18s ease}
+.cat-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.cat-card h3{margin:4px 0 2px;font-size:1.08rem}
+.cat-card p{color:var(--text-soft);font-size:.92rem;margin:0}
+.cat-card .cat-count{margin-top:auto;font-size:.82rem;font-weight:700;color:var(--primary)}
+.cat-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--primary);color:#fff;font-family:var(--font-serif);font-size:1.3rem;font-weight:700}
+[data-theme="dark"] .cat-icon{background:var(--gold);color:#10241D}
