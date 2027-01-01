@@ -1035,6 +1035,182 @@
       "scholar": "",
       "official": true,
       "internal": true
+    },
+    {
+      "id": "site-alfawzan",
+      "name": "موقع الشيخ صالح الفوزان",
+      "url": "https://www.alfawzan.net/",
+      "description": "الموقع الرسمي لفضيلة الشيخ صالح بن فوزان الفوزان، يضم الفتاوى والدروس والمحاضرات والكتب في العقيدة والفقه.",
+      "section": "sites",
+      "subsection": "مواقع العلماء",
+      "scholar": "صالح بن فوزان الفوزان",
+      "official": true,
+      "internal": false
+    },
+    {
+      "id": "site-aqeeda-ksu",
+      "name": "موقع العقيدة - جامعة الملك سعود",
+      "url": "https://ms.ksu.edu.sa/",
+      "description": "موقع علمي متخصص في العقيدة الإسلامية من جامعة الملك سعود، يضم بحوثًا ومقالات ومصادر في أبواب العقيدة.",
+      "section": "sites",
+      "subsection": "مواقع العقيدة",
+      "scholar": "",
+      "official": true,
+      "internal": false
+    },
+    {
+      "id": "site-arabic-academy",
+      "name": "مجمع اللغة العربية بالقاهرة",
+      "url": "https://www.arabicacademy.gov.eg/",
+      "description": "الموقع الرسمي لمجمع اللغة العربية بالقاهرة، مرجع متخصص في اللغة العربية ومعاجمها ومصطلحاتها.",
+      "section": "sites",
+      "subsection": "المواقع المتخصصة في اللغة العربية",
+      "scholar": "",
+      "official": true,
+      "internal": false
+    },
+    {
+      "id": "site-almaany",
+      "name": "معاني - Almaany",
+      "url": "https://www.almaany.com/",
+      "description": "قاموس عربي شامل للمعاني والمفردات والترجمة، يعين الباحث على ضبط الألفاظ وفهم النصوص.",
+      "section": "sites",
+      "subsection": "المواقع المتخصصة في اللغة العربية",
+      "scholar": "",
+      "official": false,
+      "internal": false
+    },
+    {
+      "id": "lib-ksu",
+      "name": "المكتبة المركزية - جامعة الملك سعود",
+      "url": "https://library.ksu.edu.sa/",
+      "description": "المكتبة المركزية بجامعة الملك سعود، تضم كتبًا ومخطوطات ورسائل جامعية في العلوم الشرعية والإنسانية.",
+      "section": "libraries",
+      "subsection": "مكتبات المخطوطات",
+      "scholar": "",
+      "official": true,
+      "internal": false
+    },
+    {
+      "id": "lib-islamweb",
+      "name": "مكتبة إسلام ويب",
+      "url": "https://www.islamweb.net/ar/library/",
+      "description": "مكتبة إلكترونية تابعة لإسلام ويب تضم كتبًا في العقيدة والفقه والحديث والتفسير والسيرة.",
+      "section": "libraries",
+      "subsection": "المكتبات الشاملة",
+      "scholar": "",
+      "official": true,
+      "internal": false
+    },
+    {
+      "id": "lib-audio-islamweb",
+      "name": "المكتبة الصوتية - إسلام ويب",
+      "url": "https://audio.islamweb.net/",
+      "description": "مكتبة صوتية تضم الدروس والمحاضرات والتلاوات القرآنية بأصوات قراء وعلماء متعددين.",
+      "section": "libraries",
+      "subsection": "مكتبات الكتب المصورة",
+      "scholar": "",
+      "official": true,
+      "internal": false
+    },
+    {
+      "id": "tool-quran-corpus",
+      "name": "Corpus Quran - المدونة القرآنية",
+      "url": "https://corpus.quran.com/",
+      "description": "مدونة قرآنية لغوية متخصصة في إعراب القرآن وتحليله الصرفي والنحوي كلمة كلمة.",
+      "section": "research-tools",
+      "subsection": "البحث القرآني",
+      "scholar": "",
+      "official": true,
+      "internal": false
+    },
+    {
+      "id": "tool-tanzil",
+      "name": "تنزيل - Tanzil",
+      "url": "https://tanzil.net/",
+      "description": "مشروع متخصص في نص القرآن الكريم وترجماته، يوفر نصوصًا دقيقة قابلة للبحث والاقتباس العلمي.",
+      "section": "research-tools",
+      "subsection": "البحث القرآني",
+      "scholar": "",
+      "official": true,
+      "internal": false
+    },
+    {
+      "id": "tool-everyayah",
+      "name": "EveryAyah - كل آية",
+      "url": "https://everyayah.com/",
+      "description": "أداة للاستماع إلى آيات القرآن الكريم آية آية بأصوات متعددة، تعين على الحفظ والمراجعة.",
+      "section": "research-tools",
+      "subsection": "البحث القرآني",
+      "scholar": "",
+      "official": true,
+      "internal": false
+    },
+    {
+      "id": "tool-hadeeth-direct",
+      "name": "منصة الحديث - Hadeeth.com",
+      "url": "https://hadeeth.com/",
+      "description": "منصة متخصصة في البحث عن الأحاديث النبوية وجمع رواياتها وشروحها (العنوان الرسمي الذي يحوّل إليه نطاق sunnah.one).",
+      "section": "research-tools",
+      "subsection": "البحث الحديثي",
+      "scholar": "",
+      "official": true,
+      "internal": false
+    },
+    {
+      "id": "book-tuhfat",
+      "name": "تحفة الأحوذي بشرح جامع الترمذي",
+      "url": "https://shamela.ws",
+      "description": "شرح جامع الترمذي للإمام المباركفوري، من أجل شروح كتب الحديث وأوسعها.",
+      "section": "books",
+      "subsection": "كتب الحديث وعلومه",
+      "scholar": "المباركفوري",
+      "official": true,
+      "internal": false
+    },
+    {
+      "id": "book-nukhba",
+      "name": "نخبة الفكر في مصطلح أهل الأثر",
+      "url": "https://shamela.ws",
+      "description": "متن مختصر في مصطلح الحديث لابن حجر العسقلاني، مع شرحه نزهة النظر.",
+      "section": "books",
+      "subsection": "كتب الحديث وعلومه",
+      "scholar": "ابن حجر العسقلاني",
+      "official": true,
+      "internal": false
+    },
+    {
+      "id": "book-ibana",
+      "name": "الإبانة عن شريعة الفرقة الناجية",
+      "url": "https://shamela.ws",
+      "description": "كتاب في العقيدة للإمام ابن بطة العكبري، جمع فيه أبواب التوحيد والإيمان والقدر.",
+      "section": "books",
+      "subsection": "كتب العقيدة",
+      "scholar": "ابن بطة العكبري",
+      "official": true,
+      "internal": false
+    },
+    {
+      "id": "book-lumaa-usul",
+      "name": "اللمع في أصول الفقه",
+      "url": "https://shamela.ws",
+      "description": "كتاب في أصول الفقه للإمام الشيرازي، من المتون المعتمدة في تدريس الأصول.",
+      "section": "books",
+      "subsection": "كتب الفقه وأصوله",
+      "scholar": "الشيرازي",
+      "official": true,
+      "internal": false
+    },
+    {
+      "id": "book-sahih-ibn-khuzaymah",
+      "name": "صحيح ابن خزيمة",
+      "url": "https://shamela.ws",
+      "description": "صحيح الإمام ابن خزيمة، من دواوين السنة المعتمدة، مرتب على الأبواب الفقهية.",
+      "section": "books",
+      "subsection": "كتب الحديث وعلومه",
+      "scholar": "ابن خزيمة",
+      "official": true,
+      "internal": false
     }
   ]
 }
