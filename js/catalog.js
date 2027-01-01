@@ -76,7 +76,10 @@
     render();
 
     if (sourcesGrid && Array.isArray(data.sources)) {
-      sourcesGrid.innerHTML = data.sources.map((s) => `
+      const fatwaSites = Array.isArray(data.fatwaSites) ? data.fatwaSites : [];
+      const fatwaSiteIds = new Set(fatwaSites.map((site) => site.id));
+      const sources = [...data.sources.filter((source) => !fatwaSiteIds.has(source.id)), ...fatwaSites];
+      sourcesGrid.innerHTML = sources.map((s) => `
         <article class="source-card">
           <span class="tag">${esc(s.category)}</span>
           <h3>${esc(s.name)}</h3>

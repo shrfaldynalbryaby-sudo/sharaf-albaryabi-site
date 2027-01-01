@@ -49,6 +49,113 @@
       "description": "الموقع الرسمي للشيخ محمد بن صالح العثيمين رحمه الله."
     }
   ],
+  "fatwaSites": [
+    {
+      "id": "src-islamqa",
+      "name": "الإسلام سؤال وجواب",
+      "url": "https://islamqa.info/ar",
+      "category": "مواقع الفتاوى",
+      "description": "فتاوى وأجوبة في مسائل العقيدة والفقه والآداب."
+    },
+    {
+      "id": "src-islamweb",
+      "name": "إسلام ويب – مركز الفتوى",
+      "url": "https://www.islamweb.net/ar/fatwa/",
+      "category": "مراكز الفتوى",
+      "description": "مركز للفتاوى والأجوبة الشرعية."
+    },
+    {
+      "id": "src-binbaz",
+      "name": "فتاوى الشيخ ابن باز",
+      "url": "https://binbaz.org.sa/fatwas",
+      "category": "فتاوى العلماء",
+      "description": "قسم الفتاوى في موقع الشيخ عبد العزيز بن باز رحمه الله."
+    },
+    {
+      "id": "src-binothaimeen",
+      "name": "موقع مؤسسة ابن عثيمين",
+      "url": "https://binothaimeen.net/",
+      "category": "فتاوى العلماء",
+      "description": "مؤسسة الشيخ محمد بن صالح العثيمين رحمه الله."
+    },
+    {
+      "id": "src-alifta",
+      "name": "الرئاسة العامة للبحوث العلمية والإفتاء",
+      "url": "https://www.alifta.gov.sa/",
+      "category": "جهات الإفتاء",
+      "description": "الموقع الرسمي للرئاسة العامة للبحوث العلمية والإفتاء."
+    },
+    {
+      "id": "src-alfawzan",
+      "name": "موقع الشيخ صالح الفوزان",
+      "url": "https://www.alfawzan.af.org.sa/",
+      "category": "فتاوى العلماء",
+      "description": "الموقع العلمي للشيخ صالح الفوزان."
+    },
+    {
+      "id": "src-ibn-jebreen",
+      "name": "موقع الشيخ عبد الله بن جبرين",
+      "url": "https://ibn-jebreen.com/",
+      "category": "فتاوى العلماء",
+      "description": "موقع الشيخ عبد الله بن جبرين رحمه الله."
+    },
+    {
+      "id": "src-shkhudheir",
+      "name": "موقع الشيخ عبد الكريم الخضير",
+      "url": "https://shkhudheir.com/",
+      "category": "فتاوى العلماء",
+      "description": "الموقع العلمي للشيخ عبد الكريم الخضير."
+    },
+    {
+      "id": "src-shrajhi",
+      "name": "موقع الشيخ عبد العزيز الراجحي",
+      "url": "https://shrajhi.com.sa/",
+      "category": "فتاوى العلماء",
+      "description": "الموقع العلمي للشيخ عبد العزيز الراجحي."
+    },
+    {
+      "id": "src-dorar",
+      "name": "موقع الدرر السنية",
+      "url": "https://dorar.net/",
+      "category": "موسوعات علمية",
+      "description": "موسوعات ومراجع علمية شرعية متنوعة."
+    },
+    {
+      "id": "src-islamway",
+      "name": "موقع طريق الإسلام",
+      "url": "https://ar.islamway.net/",
+      "category": "منصات علمية",
+      "description": "منصة للمحاضرات والمواد والمقالات الإسلامية."
+    },
+    {
+      "id": "src-alukah",
+      "name": "شبكة الألوكة",
+      "url": "https://www.alukah.net/",
+      "category": "منصات علمية",
+      "description": "شبكة تنشر مقالات ومواد علمية وثقافية إسلامية."
+    },
+    {
+      "id": "src-al-eman",
+      "name": "نداء الإيمان",
+      "url": "https://www.al-eman.com/",
+      "category": "منصات علمية",
+      "description": "موقع يضم مواد ومراجع إسلامية."
+    },
+    {
+      "id": "src-amja",
+      "name": "مجمع فقهاء الشريعة بأمريكا",
+      "url": "https://www.amjaonline.org/",
+      "category": "مجمعات فقهية",
+      "description": "موقع المجمع وما ينشره من فتاوى وقرارات فقهية."
+    },
+    {
+      "id": "src-jordan-iftaa",
+      "name": "دار الإفتاء الأردنية",
+      "url": "https://www.aliftaa.jo/",
+      "category": "جهات الإفتاء",
+      "description": "الموقع الرسمي لدار الإفتاء الأردنية."
+    }
+  ],
   "items": [],
   "quiz": [
     {

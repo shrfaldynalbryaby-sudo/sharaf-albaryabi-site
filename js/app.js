@@ -481,6 +481,37 @@
     });
   }
 
+  function initFatwaSites() {
+    const root = document.querySelector('#catalogRoot[data-section="fatawa"]');
+    if (!root) return;
+    const section = document.createElement('section');
+    section.className = 'section';
+    section.id = 'fatwaSitesSection';
+    section.innerHTML = `<div class="container">
+      <div class="section-head"><div><div class="section-kicker">مواقع ومراكز علمية</div><h2 class="section-title">مواقع الفتاوى الشرعية</h2><p class="section-desc">روابط مباشرة لمواقع الفتاوى والجهات والعلماء والمنصات العلمية التي أُدرجت في هذا القسم.</p></div></div>
+      <div class="cards" data-fatwa-sites-grid></div>
+      <p class="dorar-note">تفتح الروابط في نافذة جديدة، ويُنشر محتوى كل موقع على مسؤوليته.</p>
+    </div>`;
+    root.before(section);
+    fetch('data/content.json', { cache: 'no-cache' })
+      .then((response) => response.ok ? response.json() : {})
+      .catch(() => ({}))
+      .then((data) => {
+        const rows = Array.isArray(data.fatwaSites) ? data.fatwaSites : [];
+        const grid = section.querySelector('[data-fatwa-sites-grid]');
+        grid.innerHTML = rows.map((site) => {
+          const url = safeUrl(site.url);
+          if (!url || !url.startsWith('https://')) return '';
+          return `<article class="source-card">
+            <span class="tag">${esc(site.category || 'مواقع فتاوى')}</span>
+            <h3>${esc(site.name)}</h3><p>${esc(site.description || '')}</p>
+            <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">زيارة الموقع مباشرة ↗</a>
+          </article>`;
+        }).join('');
+        if (!grid.children.length) section.hidden = true;
+      });
+  }
+
   // Enhanced Home Search (filters by section, scholar, source + suggestions)
   async function initHome() {
     const latestGrid = $('homeLatestGrid');
@@ -632,6 +663,7 @@
   initChrome();
   initTestHubNav();
   initRelatedEncyclopedias();
+  initFatwaSites();
   bindGlobalActions();
   updateFavBadges();
   initHome();
