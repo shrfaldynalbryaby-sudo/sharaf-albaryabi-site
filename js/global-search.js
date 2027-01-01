@@ -107,9 +107,6 @@
       if(r.visible===false) return;
       add({title:r.name, text:r.description||'', sectionLabel:'موسوعات الدرر السنية', sub:r.science||'', page:'dorar-encyclopedias.html', url:r.url, external:true, sourceName:'الدرر السنية'});
     });
-    (con.quiz||[]).forEach(qz=>{
-      add({title:'اختبار: '+qz.question, text:[qz.source].filter(Boolean).join(' — '), sectionLabel:'الاختبارات العلمية', sub:'', page:'quiz.html', url:'quiz.html', external:false, sourceName:''});
-    });
     (con.aiPlatforms||[]).forEach(a=>{
       add({title:a.name, text:a.description||'', sectionLabel:'الذكاء الاصطناعي', sub:a.category||'', page:'ai-tools.html', url:a.url, external:true, sourceName:''});
     });

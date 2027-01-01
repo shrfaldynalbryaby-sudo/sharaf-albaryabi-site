@@ -48,7 +48,7 @@
         <a href="qawaid.html">القواعد</a>
         <a href="research.html">البحوث</a>
         <a href="library.html">المكتبة</a>
-        <a href="quiz.html">الاختبارات</a><a href="dorar.html">موسوعات الدرر</a><a href="directory.html">فهرس التصنيفات</a><a href="directory.html">فهرس التصنيفات</a><a href="tests.html">اختبر معلوماتك</a>
+        <a href="dorar.html">موسوعات الدرر</a><a href="directory.html">فهرس التصنيفات</a><a href="directory.html">فهرس التصنيفات</a><a href="tests.html">اختبر معلوماتك</a>
         <a class="nav-only-mobile" href="favorites.html">المفضلة</a>
         <a class="nav-only-mobile" href="about.html">عن الموقع ومنهجية التوثيق</a>
         <a class="nav-only-mobile" href="contact.html">تواصل معنا</a>
@@ -77,7 +77,7 @@
       <a href="qawaid.html" class="strip-link">القواعد الفقهية والأصولية</a>
       <a href="research.html" class="strip-link">البحوث العلمية</a>
       <a href="library.html" class="strip-link">المكتبة العلمية</a>
-      <a href="quiz.html" class="strip-link">الاختبارات التفاعلية</a><a href="dorar.html" class="strip-link">موسوعات الدرر</a><a href="directory.html" class="strip-link">فهرس التصنيفات</a><a href="tests.html" class="strip-link">اختبر معلوماتك</a>
+      <a href="dorar.html" class="strip-link">موسوعات الدرر</a><a href="directory.html" class="strip-link">فهرس التصنيفات</a><a href="tests.html" class="strip-link">اختبر معلوماتك</a>
       <a href="favorites.html" class="strip-link">المفضلة</a>
     </div>
   </nav>  <main id="main">
@@ -126,7 +126,7 @@
               <button type="button" class="chip active" data-admin-tab="stats">الإحصائيات</button>
               <button type="button" class="chip" data-admin-tab="items">المواد العلمية</button>
               <button type="button" class="chip" data-admin-tab="taxonomy">العلماء والكتب والتصنيفات</button>
-              <button type="button" class="chip" data-admin-tab="quiz">الاختبارات</button>
+              
               <button type="button" class="chip" data-admin-tab="catalog">روابط الدرر والاختبارات</button>
               <button type="button" class="chip" data-admin-tab="backup">النسخ الاحتياطي</button>
             </div>
@@ -143,7 +143,7 @@
               <div class="stat-card"><div class="stat-num" id="statDraft">0</div><div class="stat-label">مسودات</div></div>
               <div class="stat-card"><div class="stat-num" id="statReview">0</div><div class="stat-label">قيد المراجعة</div></div>
               <div class="stat-card"><div class="stat-num" id="statUnverified">0</div><div class="stat-label">تحتاج استكمال توثيق</div></div>
-              <div class="stat-card"><div class="stat-num" id="statQuiz">0</div><div class="stat-label">أسئلة الاختبارات</div></div>
+              
               <div class="stat-card"><div class="stat-num" id="statScholars">0</div><div class="stat-label">علماء ومؤلفون</div></div>
               <div class="stat-card"><div class="stat-num" id="statBooks">0</div><div class="stat-label">كتب ومراجع</div></div>
             </div>
@@ -325,44 +325,6 @@
           </div>
 
           <!-- TAB: QUIZ -->
-          <div id="tab-quiz" hidden>
-            <form id="quizForm" class="form-card" style="max-width:100%;margin-bottom:24px">
-              <h2 style="color:var(--primary);margin-bottom:14px;font-size:1.25rem">إضافة سؤال اختبار (3 أو 4 خيارات)</h2>
-              <div class="form-grid">
-                <div class="form-group"><label for="qCat">القسم</label>
-                  <select id="qCat">
-                    <option value="aqeedah">العقيدة</option>
-                    <option value="fiqh">الفقه</option>
-                    <option value="hadith">الحديث</option>
-                    <option value="tafsir">التفسير</option>
-                    <option value="qawaid">القواعد الفقهية والأصولية</option>
-                    <option value="fatawa">فتاوى العلماء</option>
-                  </select>
-                </div>
-                <div class="form-group"><label for="qTopic">الموضوع (اختياري)</label><input id="qTopic" placeholder="مثال: أركان الإيمان"></div>
-                <div class="form-group full"><label for="qText">نص السؤال *</label><input id="qText" required></div>
-                <div class="form-group"><label for="qOpt0">الخيار 1 *</label><input id="qOpt0" required></div>
-                <div class="form-group"><label for="qOpt1">الخيار 2 *</label><input id="qOpt1" required></div>
-                <div class="form-group"><label for="qOpt2">الخيار 3 *</label><input id="qOpt2" required></div>
-                <div class="form-group"><label for="qOpt3">الخيار 4 (اختياري)</label><input id="qOpt3"></div>
-                <div class="form-group"><label for="qAnswer">الإجابة الصحيحة</label>
-                  <select id="qAnswer">
-                    <option value="0">الخيار 1</option>
-                    <option value="1">الخيار 2</option>
-                    <option value="2">الخيار 3</option>
-                    <option value="3">الخيار 4</option>
-                  </select>
-                </div>
-                <div class="form-group"><label for="qSource">توثيق الإجابة (المصدر) *</label><input id="qSource" required placeholder="اسم الكتاب أو الحديث"></div>
-                <div class="form-group full"><label for="qExplain">تفسير الإجابة</label><textarea id="qExplain" style="min-height:80px"></textarea></div>
-                <div class="form-group full"><label for="qSourceUrl">رابط المصدر (اختياري)</label><input id="qSourceUrl" type="url" placeholder="https://..."></div>
-              </div>
-              <button type="submit" class="btn btn-dark">حفظ السؤال</button>
-            </form>
-            <div id="quizAdminList" class="admin-list"></div>
-          </div>
-
-          <!-- TAB: BACKUP -->
           <div id="tab-catalog" hidden>
             <div class="notice-banner" style="margin-bottom:16px"><strong>إدارة الروابط:</strong> تُحفظ التعديلات في هذا المتصفح. لأن الموقع مستضاف كصفحات ثابتة، نزّل ملف <code>content.json</code> بعد التعديل واستبدل به الملف نفسه في المستودع لنشر التغييرات لجميع الزوار. لا تُدخل محتوى من الدرر؛ أدر الروابط والأوصاف فقط.</div>
             <div class="info-grid" style="margin-bottom:18px">
@@ -441,7 +403,7 @@
             <a href="qawaid.html">القواعد الفقهية والأصولية</a>
             <a href="research.html">البحوث العلمية</a>
             <a href="library.html">المكتبة العلمية</a>
-            <a href="quiz.html">الاختبارات التفاعلية</a><a href="ai-platforms.html">منصات الذكاء الاصطناعي</a><a href="islamic-search.html">محركات البحث الشرعية المتخصصة</a><a href="dorar.html">موسوعات الدرر السنية</a><a href="tests.html">اختبر معلوماتك</a>
+            <a href="ai-platforms.html">منصات الذكاء الاصطناعي</a><a href="islamic-search.html">محركات البحث الشرعية المتخصصة</a><a href="dorar.html">موسوعات الدرر السنية</a><a href="tests.html">اختبر معلوماتك</a>
           </div>
         </div>
         <div>

@@ -138,7 +138,6 @@
     populateDropdowns();
     renderStats();
     renderItemsList();
-    renderQuizList();
     renderTaxonomy();
     renderLogs();
   }
@@ -161,7 +160,7 @@
       b.classList.toggle('active', active);
       b.setAttribute('aria-pressed', String(active));
     });
-    ['stats', 'items', 'taxonomy', 'quiz', 'catalog', 'backup'].forEach((t) => {
+    ['stats', 'items', 'taxonomy', 'catalog', 'backup'].forEach((t) => {
       const el = $('tab-' + t);
       if (el) el.hidden = t !== tab;
     });
@@ -196,7 +195,6 @@
     set('statDraft', draft);
     set('statReview', review);
     set('statUnverified', unv);
-    set('statQuiz', state.quiz.length);
     set('statScholars', state.scholars.length);
     set('statBooks', state.books.length);
   }
@@ -535,57 +533,6 @@
     } catch (err) { toast(err.message); }
   });
 
-  // ---- Quiz CRUD (3 or 4 options) ----
-  function renderQuizList() {
-    const el = $('quizAdminList');
-    if (!state.quiz.length) { el.innerHTML = '<div class="empty-panel"><p style="margin:0">لا توجد أسئلة بعد.</p></div>'; return; }
-    el.innerHTML = state.quiz.map((q) => `
-      <div class="admin-item">
-        <div class="admin-item-info">
-          <h4>${esc(q.question)}</h4>
-          <p>${esc((SECTION_META[q.category] || {}).label || q.category)} ${q.topic ? '• ' + esc(q.topic) : ''} • ${q.options.length} خيارات</p>
-        </div>
-        <button type="button" class="btn btn-danger btn-sm" data-del-quiz="${esc(q.id)}">حذف</button>
-      </div>`).join('');
-  }
-
-  $('quizForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const opts = [$('qOpt0').value.trim(), $('qOpt1').value.trim(), $('qOpt2').value.trim(), $('qOpt3').value.trim()].filter(Boolean);
-    const ans = Number($('qAnswer').value);
-    if (opts.length < 3) { toast('يرجى إدخال 3 خيارات على الأقل.'); return; }
-    if (ans >= opts.length) { toast('رقم الإجابة الصحيحة يتجاوز عدد الخيارات المدخلة.'); return; }
-    const q = {
-      category: $('qCat').value,
-      topic: $('qTopic').value.trim(),
-      question: $('qText').value.trim(),
-      options: opts,
-      answer: ans,
-      explanation: $('qExplain').value.trim(),
-      source: $('qSource').value.trim(),
-      sourceUrl: $('qSourceUrl').value.trim(),
-      status: 'published'
-    };
-    try {
-      if (usingSupabase) await DB.createQuizQuestion(q);
-      else { state.quiz.push({ id: 'q-' + Date.now(), ...q }); saveLocalData(state); }
-      e.target.reset();
-      await refreshState();
-      toast('تمت إضافة السؤال بنجاح.');
-    } catch (err) { toast(err.message); }
-  });
-
-  $('quizAdminList').addEventListener('click', async (e) => {
-    const b = e.target.closest('[data-del-quiz]');
-    if (!b || !confirm('هل أنت متأكد من حذف هذا السؤال؟')) return;
-    try {
-      if (usingSupabase) await DB.deleteQuizQuestion(b.dataset.delQuiz);
-      else { state.quiz = state.quiz.filter((x) => x.id !== b.dataset.delQuiz); saveLocalData(state); }
-      await refreshState();
-      toast('تم حذف السؤال.');
-    } catch (err) { toast(err.message); }
-  });
-
   // ---- Backup & Export / Import ----
   $('exportJsonBtn').addEventListener('click', async () => {
     let base = {};
@@ -595,7 +542,7 @@
     const payload = {
       ...base,
       site: { name: 'شرف البريابي', slogan: 'منصة علمية شرعية تُعنى بنشر الفوائد والبحوث والفتاوى الموثقة من مصادرها.', supervisor: 'شرف البريابي', updatedAt: new Date().toISOString().slice(0, 10) },
-      sources: state.sources, scholars: state.scholars, books: state.books, categories: state.categories, items: state.items, quiz: state.quiz,
+      sources: state.sources, scholars: state.scholars, books: state.books, categories: state.categories, items: state.items, quiz: [],
       ...catalogOverride
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });

@@ -428,48 +428,11 @@
   }
 
   function initTestHubNav() {
+    // الاختبارات المحلية أُزيلت؛ «اختبر معلوماتك» تفتح بوابة اختبارات الدرر السنية فقط.
     document.querySelectorAll('.nav-links, .sections-strip, .footer-links').forEach((group) => {
-      const quizLinks = [...group.querySelectorAll('a[href="quiz.html"]')];
-      let hubLink = group.querySelector('a[href="tests.html"]');
-      quizLinks.forEach((link) => {
-        if (hubLink) {
-          if (link.classList.contains('active')) hubLink.classList.add('active');
-          link.remove();
-        } else {
-          link.href = 'tests.html';
-          link.textContent = 'اختبر معلوماتك';
-          hubLink = link;
-        }
-      });
       const duplicates = [...group.querySelectorAll('a[href="tests.html"]')];
       duplicates.slice(1).forEach((link) => link.remove());
     });
-    const page = location.pathname.split('/').pop();
-    if (page === 'quiz.html') {
-      document.querySelectorAll('.nav-links a[href="tests.html"], .sections-strip a[href="tests.html"]').forEach((link) => {
-        link.classList.add('active');
-        link.setAttribute('aria-current', 'page');
-      });
-    }
-    const homeQuizButton = document.querySelector('.hero-buttons a[href="quiz.html"]');
-    if (homeQuizButton) { homeQuizButton.href = 'tests.html'; homeQuizButton.textContent = 'اختبر معلوماتك'; }
-    const categories = document.querySelector('.categories');
-    if (categories) {
-      const quizCard = categories.querySelector('a[href="quiz.html"]');
-      const hubCard = categories.querySelector('a[href="tests.html"]');
-      if (quizCard && hubCard) {
-        quizCard.href = 'tests.html';
-        const title = quizCard.querySelector('h3');
-        const description = quizCard.querySelector('p');
-        if (title) title.textContent = 'اختبر معلوماتك';
-        if (description) description.textContent = 'اختبارات الموقع والدرر السنية في بوابة واحدة';
-        hubCard.remove();
-      } else if (quizCard) {
-        quizCard.href = 'tests.html';
-        const title = quizCard.querySelector('h3');
-        if (title) title.textContent = 'اختبر معلوماتك';
-      }
-    }
   }
 
   function initRelatedEncyclopedias() {
