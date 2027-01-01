@@ -396,6 +396,91 @@
     if (year) year.textContent = String(new Date().getFullYear());
   }
 
+  function initTestHubNav() {
+    document.querySelectorAll('.nav-links, .sections-strip, .footer-links').forEach((group) => {
+      const quizLinks = [...group.querySelectorAll('a[href="quiz.html"]')];
+      let hubLink = group.querySelector('a[href="tests.html"]');
+      quizLinks.forEach((link) => {
+        if (hubLink) {
+          if (link.classList.contains('active')) hubLink.classList.add('active');
+          link.remove();
+        } else {
+          link.href = 'tests.html';
+          link.textContent = 'اختبر معلوماتك';
+          hubLink = link;
+        }
+      });
+      const duplicates = [...group.querySelectorAll('a[href="tests.html"]')];
+      duplicates.slice(1).forEach((link) => link.remove());
+    });
+    const page = location.pathname.split('/').pop();
+    if (page === 'quiz.html') {
+      document.querySelectorAll('.nav-links a[href="tests.html"], .sections-strip a[href="tests.html"]').forEach((link) => {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+      });
+    }
+    const homeQuizButton = document.querySelector('.hero-buttons a[href="quiz.html"]');
+    if (homeQuizButton) { homeQuizButton.href = 'tests.html'; homeQuizButton.textContent = 'اختبر معلوماتك'; }
+    const categories = document.querySelector('.categories');
+    if (categories) {
+      const quizCard = categories.querySelector('a[href="quiz.html"]');
+      const hubCard = categories.querySelector('a[href="tests.html"]');
+      if (quizCard && hubCard) {
+        quizCard.href = 'tests.html';
+        const title = quizCard.querySelector('h3');
+        const description = quizCard.querySelector('p');
+        if (title) title.textContent = 'اختبر معلوماتك';
+        if (description) description.textContent = 'اختبارات الموقع والدرر السنية في بوابة واحدة';
+        hubCard.remove();
+      } else if (quizCard) {
+        quizCard.href = 'tests.html';
+        const title = quizCard.querySelector('h3');
+        if (title) title.textContent = 'اختبر معلوماتك';
+      }
+    }
+  }
+
+  function initRelatedEncyclopedias() {
+    const root = document.querySelector('#catalogRoot[data-section]');
+    if (!root) return;
+    const mapping = {
+      aqeedah: ['العقيدة', 'الأديان', 'الفرق'],
+      fiqh: ['الفقه', 'أصول الفقه'],
+      hadith: ['الحديث وعلومه'],
+      tafsir: ['التفسير وعلوم القرآن'],
+      qawaid: ['القواعد الفقهية'],
+      research: ['التاريخ'],
+      library: ['الأخلاق والسلوك', 'الآداب الشرعية', 'اللغة العربية']
+    };
+    const sciences = mapping[root.dataset.section];
+    if (!sciences) return;
+    const section = document.createElement('section');
+    section.className = 'section';
+    section.innerHTML = `<div class="container">
+      <div class="section-head"><div><div class="section-kicker">مصادر مرتبطة بالقسم</div><h2 class="section-title">موسوعات الدرر السنية ذات الصلة</h2><p class="section-desc">روابط مباشرة للموسوعات الرسمية الموافقة لموضوع هذا القسم.</p></div></div>
+      <div class="dorar-hub-grid" data-related-grid></div>
+      <p class="dorar-note">تفتح الموسوعات في نافذة جديدة، ويُعرض هنا رابط المصدر الرسمي دون نسخ محتواه.</p>
+    </div>`;
+    root.before(section);
+    fetch('data/content.json', { cache: 'no-cache' }).then((response) => response.ok ? response.json() : {}).catch(() => ({})).then((data) => {
+      let local = {};
+      try { local = JSON.parse(localStorage.getItem('sb_dorar_catalog_override_v1') || '{}'); } catch {}
+      const all = Array.isArray(local.dorarResources) ? local.dorarResources : (data.dorarResources || []);
+      const rows = all.filter((item) => item.group === 'encyclopedia' && item.visible !== false && sciences.includes(item.science));
+      const grid = section.querySelector('[data-related-grid]');
+      grid.innerHTML = rows.map((item) => {
+        const url = safeUrl(item.url);
+        if (!url || !url.startsWith('https://')) return '';
+        return `<a class="dorar-hub-card" href="${esc(url)}" target="_blank" rel="noopener noreferrer">
+          <span class="tag">${esc(item.science)}</span><h3>${esc(item.name)}</h3><p>${esc(item.description || '')}</p>
+          <span class="btn btn-soft btn-sm">افتح الموسوعة ↗</span>
+        </a>`;
+      }).join('');
+      if (!grid.children.length) section.hidden = true;
+    });
+  }
+
   // Enhanced Home Search (filters by section, scholar, source + suggestions)
   async function initHome() {
     const latestGrid = $('homeLatestGrid');
@@ -428,7 +513,7 @@
             <h3>المنصة جاهزة للنشر المباشر</h3>
             <p>لم تُنشر مواد بعد. عند إضافة فائدة أو فتوى أو بحث من لوحة التحكم والضغط على «نشر»، تظهر هنا تلقائيًا للزوار دون أي تعديل يدوي في ملفات الموقع.</p>
             <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-              <a class="btn btn-dark btn-sm" href="quiz.html">ابدأ الاختبار التفاعلي</a>
+              <a class="btn btn-dark btn-sm" href="tests.html">اختبر معلوماتك</a>
               <a class="btn btn-soft btn-sm" href="library.html">المكتبة والمصادر</a>
               <a class="btn btn-soft btn-sm" href="admin.html">لوحة الإدارة</a>
             </div>
@@ -545,6 +630,8 @@
 
   initTheme();
   initChrome();
+  initTestHubNav();
+  initRelatedEncyclopedias();
   bindGlobalActions();
   updateFavBadges();
   initHome();
